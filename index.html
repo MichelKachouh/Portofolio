@@ -3,47 +3,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Michel Kachouh is a developer building thoughtful web experiences, interactive tools, and games.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <title>Portfolio</title>
+    <title>Michel Kachouh — Developer</title>
 </head>
 <body>
-    <div id="nav-section">
-        <button id="dark-light-toggle">Light Mode</button>
-        <nav>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <header class="site-header">
+        <a class="logo" href="#top" aria-label="Michel Kachouh, home">MK<span>.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
         </nav>
-    </div>
-    <section id="hero">
-        <img src="Images/profile.jpg" alt="Profile Picture">
-        <div id="hero-section">
-            <h1>Welcome to My Portfolio</h1>
-            <p>Discover my work and projects.</p>
-        </div>
-    </section>
-    <section id="about">
-        <h2>About Me</h2>
-        <h3>Michel Kachouh</h3>
-        <p>I'm a passionate developer with experience in web development, POS systems, and customer service.</p>
-    </section>
-    <section id="projects">
-        <h2>Projects</h2>
-        <p>Here are some of my recent projects:</p>
-    </section>
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Feel free to reach out to me!</p>
-        <form id="contact-form" action="https://formspree.io/f/mdavkbej" method="POST">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="_replyto" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
-            <button type="submit">Send</button>
-        </form>
-    </section>
+        <button class="theme-toggle" id="dark-light-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">Dark</span>
+        </button>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="kicker"><span></span> Available for new opportunities</p>
+                <h1>I build digital ideas into <em>useful experiences.</em></h1>
+                <p class="hero-intro">I’m Michel, a developer based in Lebanon exploring the space between clean interfaces, practical applications, and interactive worlds.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
+                    <a class="button button-secondary" href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+                </div>
+            </div>
+            <div class="hero-portrait">
+                <div class="portrait-frame">
+                    <img src="Images/profile.jpg" alt="Michel Kachouh">
+                </div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="portrait-note">
+                    <span class="code-mark">&lt;/&gt;</span>
+                    <span>Learning.<br>Building.<br>Improving.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="section-index">01 / ABOUT</div>
+            <div class="about-content">
+                <h2>Curious by nature.<br>Practical by design.</h2>
+                <div class="about-copy">
+                    <p>I’m a developer with experience across web development, POS systems, and customer service. That mix taught me to care equally about how technology works and how it feels to the person using it.</p>
+                    <p>My projects range from productivity tools and educational websites to games built with Godot. Every project is a chance to sharpen my craft and solve a real problem more clearly.</p>
+                    <ul class="skill-row" aria-label="Core skills">
+                        <li>JavaScript</li>
+                        <li>HTML & CSS</li>
+                        <li>GDScript</li>
+                        <li>C#</li>
+                        <li>Firebase</li>
+                        <li>Godot</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="projects-header">
+                <div>
+                    <div class="section-index">02 / SELECTED WORK</div>
+                    <h2>Things I’ve built.</h2>
+                </div>
+                <p>A selection from my GitHub—covering accessible websites, useful everyday tools, and interactive game experiences.</p>
+            </div>
+
+            <div class="project-grid">
+                <article class="project-card project-featured theme-teal">
+                    <div class="project-art">
+                        <span class="project-number">01</span>
+                        <div class="med-symbol" aria-hidden="true"><span>+</span></div>
+                        <span class="art-caption">AI × HEALTHCARE</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Educational website · 2026</div>
+                        <h3>The Medical AI</h3>
+                        <p>A responsive guide to AI in healthcare, its real-world applications, benefits, and risks—with accessibility and human oversight at its core.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>A11y</li></ul>
+                        <a href="https://github.com/MichelKachouh/The-medical-AI" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-violet">
+                    <div class="project-art game-art">
+                        <span class="project-number">02</span>
+                        <div class="game-scene" aria-hidden="true">
+                            <i></i><i></i><i></i><b></b>
+                        </div>
+                        <span class="art-caption">3D PARKOUR</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Game development</div>
+                        <h3>Urban Trail</h3>
+                        <p>A third-person 3D platformer with fluid movement, floating levels, scene transitions, and modular game systems.</p>
+                        <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>3D</li></ul>
+                        <a href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-lime">
+                    <div class="project-art finance-art">
+                        <span class="project-number">03</span>
+                        <div class="chart" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        <span class="art-caption">MONEY, MADE CLEAR</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Web application</div>
+                        <h3>Expense Tracker</h3>
+                        <p>Add, edit, categorize, and filter transactions while keeping a clear view of income and expenses with Firebase persistence.</p>
+                        <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Expense-Tracker" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-coral">
+                    <div class="project-art notes-art">
+                        <span class="project-number">04</span>
+                        <div class="note-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <span class="art-caption">KEEP THE THOUGHT</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Productivity tool</div>
+                        <h3>Note Tracker</h3>
+                        <p>A clean, focused note-taking app for capturing ideas and to-dos, with local storage so everything stays after a refresh.</p>
+                        <ul class="tags"><li>JavaScript</li><li>LocalStorage</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Notetracker" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-gold">
+                    <div class="project-art drive-art">
+                        <span class="project-number">05</span>
+                        <div class="road-sign" aria-hidden="true">?</div>
+                        <span class="art-caption">READY FOR THE ROAD</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Interactive quiz</div>
+                        <h3>Lebanon Driving Test</h3>
+                        <p>A multiple-choice theoretical driving quiz that helps learners test their knowledge and receive instant feedback.</p>
+                        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Theoretical-Driving-Test---Lebanon" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-blue">
+                    <div class="project-art casino-art">
+                        <span class="project-number">06</span>
+                        <div class="casino-chip" aria-hidden="true"><span>♠</span></div>
+                        <span class="art-caption">PLACE YOUR BET</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Interactive game</div>
+                        <h3>Casino App</h3>
+                        <p>A browser-based casino experience with an interactive interface for placing bets, spinning, and tracking wins or losses.</p>
+                        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Casino-App" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-pink">
+                    <div class="project-art password-art">
+                        <span class="project-number">07</span>
+                        <div class="lock" aria-hidden="true"><i></i><b>•••</b></div>
+                        <span class="art-caption">SAFER BY DEFAULT</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Utility</div>
+                        <h3>Password Generator</h3>
+                        <p>A quick password utility that creates randomized credentials and copies them to the clipboard with one click.</p>
+                        <ul class="tags"><li>JavaScript</li><li>Clipboard API</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Pass-Generator" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card theme-orange">
+                    <div class="project-art converter-art">
+                        <span class="project-number">08</span>
+                        <div class="convert-symbol" aria-hidden="true">⇄</div>
+                        <span class="art-caption">ANY UNIT, SIMPLIFIED</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-type">Utility</div>
+                        <h3>Unit Converter</h3>
+                        <p>A straightforward tool for accurate conversion between common mass, volume, and length measurements.</p>
+                        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                        <a href="https://github.com/MichelKachouh/Unit-converter" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <a class="github-banner" href="https://github.com/MichelKachouh?tab=repositories" target="_blank" rel="noopener noreferrer">
+                <span>More experiments, exercises, and works in progress live on GitHub.</span>
+                <strong>Explore all repositories ↗</strong>
+            </a>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="section-index">03 / CONTACT</div>
+            <div class="contact-layout">
+                <div>
+                    <p class="contact-kicker">Have an idea?</p>
+                    <h2>Let’s make something <em>worth using.</em></h2>
+                    <p class="contact-copy">I’m open to collaborations, new opportunities, and conversations about interesting projects.</p>
+                </div>
+                <form id="contact-form" action="https://formspree.io/f/mdavkbej" method="POST">
+                    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+                    <label>Email<input type="email" name="_replyto" placeholder="you@example.com" required></label>
+                    <label class="message-field">Message<textarea name="message" placeholder="Tell me about your idea..." required></textarea></label>
+                    <button type="submit">Send message <span>↗</span></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="logo" href="#top">MK<span>.</span></a>
+        <p>Designed & built by Michel Kachouh.</p>
+        <div><a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

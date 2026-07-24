@@ -1,79 +1,76 @@
-# Mini Portfolio Homepage
+# Michel Kachouh — Developer Portfolio
 
-A responsive portfolio homepage built with HTML, CSS, and JavaScript as part of my web development journey
+A responsive personal portfolio showcasing my work across web development, interactive tools, and game development.
 
-## Overview
+The site introduces who I am, highlights selected projects from my GitHub profile, and provides a simple way to get in touch.
 
-This project was created to practice fundamental front-end development skills before learning CSS Grid. The focus was on building a clean, responsive layout using semantic HTML, Flexbox, and basic JavaScript.
+## Featured Projects
+
+- **The Medical AI** — An accessible educational website about artificial intelligence in healthcare
+- **Urban Trail** — A third-person 3D parkour game built with Godot 4 and GDScript
+- **Expense Tracker** — An income and expense management app with Firebase persistence
+- **Note Tracker** — A lightweight note-taking tool powered by browser local storage
+- **Lebanon Driving Test** — An interactive theoretical driving quiz with instant feedback
+- **Casino App** — A browser-based betting game with an interactive interface
+- **Password Generator** — A utility for generating and copying randomized passwords
+- **Unit Converter** — A tool for converting common mass, volume, and length measurements
+
+More projects and programming exercises are available on my [GitHub profile](https://github.com/MichelKachouh).
 
 ## Features
 
-* Responsive design for desktop, tablet, and mobile devices
-* Hero section with introduction
-* About section
-* Projects showcase section
-* Skills section
-* Contact form layout
-* Dark/Light mode toggle
-* Clean and modern user interface
+- Responsive layout for desktop, tablet, and mobile devices
+- Light and dark color themes
+- Automatic system-theme detection
+- Saved theme preference using `localStorage`
+- High-contrast controls, content, and project cards
+- Keyboard-visible focus states
+- Reduced-motion support
+- Direct links to project repositories
+- Contact form powered by Formspree
+- Custom CSS artwork for every featured project
 
-## Technologies Used
+## Technologies
 
-* HTML5
-* CSS3
-* JavaScript (ES6)
-* Flexbox
+- Semantic HTML5
+- Modern CSS3
+- JavaScript
+- CSS Grid and Flexbox
+- Formspree
+- Google Fonts
 
-## Learning Objectives
-
-Through this project, I practiced:
-
-* Writing semantic HTML
-* Creating responsive layouts
-* Using Flexbox for positioning and alignment
-* Structuring multi-section webpages
-* Working with CSS styling and spacing
-* Manipulating the DOM with JavaScript
-* Implementing a theme toggle feature
+No framework, package installation, or build process is required.
 
 ## Project Structure
 
 ```text
-mini-portfolio-homepage/
-│
+Portofolio/
+├── Images/
+│   └── profile.jpg
 ├── index.html
-├── style.css
+├── styles.css
 ├── script.js
 └── README.md
 ```
 
-## Challenges
+## Accessibility
 
-Some of the challenges faced during development included:
+The portfolio includes:
 
-* Maintaining consistent spacing throughout the page
-* Creating a responsive layout for different screen sizes
-* Organizing CSS efficiently
-* Implementing JavaScript interactions without overcomplicating the project
+- Semantic page landmarks and navigation
+- Descriptive image alternative text
+- Accessible button labels
+- Visible keyboard focus indicators
+- Strong light and dark theme contrast
+- Responsive text and layouts
+- Support for `prefers-reduced-motion`
 
-## Future Improvements
+## Contact
 
-* Rebuild the layout using CSS Grid
-* Add animations and transitions
-* Improve accessibility
-* Add project filtering functionality
-* Connect the contact form to a backend service
+Interested in working together or discussing a project?
 
-## Lessons Learned
-
-This project strengthened my understanding of HTML structure, CSS layout techniques, responsive design principles, and JavaScript DOM manipulation. It also provided valuable experience planning and building a complete webpage from scratch.
-
-## Live Demo
-
-Live Demo: Coming Soon
+Use the contact form on the portfolio or connect with me through [GitHub](https://github.com/MichelKachouh).
 
 ## Author
 
-Michel Kachouh
-
-Created as part of my practice journey.
+Designed and developed by **Michel Kachouh**.
