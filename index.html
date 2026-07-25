@@ -6,7 +6,7 @@
     <meta name="description" content="Michel Kachouh is a developer building thoughtful web experiences, interactive tools, and games.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <title>Michel Kachouh — Developer</title>
 </head>
@@ -29,7 +29,7 @@
             <div class="hero-copy">
                 <p class="kicker"><span></span> Available for new opportunities</p>
                 <h1>I build digital ideas into <em>useful experiences.</em></h1>
-                <p class="hero-intro">I’m Michel, a developer based in Lebanon exploring the space between clean interfaces, practical applications, and interactive worlds.</p>
+                <p class="hero-intro">I’m Michel, a developer based in Lebanon, working at the intersection of clean interfaces, practical applications, and interactive worlds.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
                     <a class="button button-secondary" href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
@@ -48,16 +48,27 @@
             </div>
         </section>
 
+        <div class="motion-ticker" aria-hidden="true">
+            <div class="motion-ticker-track">
+                <div class="motion-ticker-group">
+                    <span>WEB DEVELOPMENT</span><i>✦</i><span>INTERACTIVE EXPERIENCES</span><i>✦</i><span>GAME DEVELOPMENT</span><i>✦</i><span>THOUGHTFUL DESIGN</span><i>✦</i>
+                </div>
+                <div class="motion-ticker-group">
+                    <span>WEB DEVELOPMENT</span><i>✦</i><span>INTERACTIVE EXPERIENCES</span><i>✦</i><span>GAME DEVELOPMENT</span><i>✦</i><span>THOUGHTFUL DESIGN</span><i>✦</i>
+                </div>
+            </div>
+        </div>
+
         <section class="about" id="about">
             <div class="section-index">01 / ABOUT</div>
             <div class="about-content">
                 <h2>Curious by nature.<br>Practical by design.</h2>
                 <div class="about-copy">
-                    <p>I’m a developer with experience across web development, POS systems, and customer service. That mix taught me to care equally about how technology works and how it feels to the person using it.</p>
-                    <p>My projects range from productivity tools and educational websites to games built with Godot. Every project is a chance to sharpen my craft and solve a real problem more clearly.</p>
+                    <p>I’m a developer with experience in web development, POS systems, and customer service. That mix taught me to care equally about how technology works and how it feels to the people using it.</p>
+                    <p>My work ranges from productivity tools and educational websites to games built with Godot. Every project is a chance to sharpen my craft and solve a real problem with greater clarity.</p>
                     <ul class="skill-row" aria-label="Core skills">
                         <li>JavaScript</li>
-                        <li>HTML & CSS</li>
+                        <li>HTML &amp; CSS</li>
                         <li>GDScript</li>
                         <li>C#</li>
                         <li>Firebase</li>
@@ -73,7 +84,7 @@
                     <div class="section-index">02 / SELECTED WORK</div>
                     <h2>Things I’ve built.</h2>
                 </div>
-                <p>A selection from my GitHub—covering accessible websites, useful everyday tools, and interactive game experiences.</p>
+                <p>A selection from my GitHub, spanning accessible websites, useful everyday tools, and interactive game experiences.</p>
             </div>
 
             <div class="project-grid">
@@ -118,7 +129,7 @@
                     <div class="project-info">
                         <div class="project-type">Web application</div>
                         <h3>Expense Tracker</h3>
-                        <p>Add, edit, categorize, and filter transactions while keeping a clear view of income and expenses with Firebase persistence.</p>
+                        <p>Add, edit, categorize, and filter transactions while keeping a clear view of income and expenses with Firebase-backed persistence.</p>
                         <ul class="tags"><li>JavaScript</li><li>CSS</li></ul>
                         <a href="https://github.com/MichelKachouh/Expense-Tracker" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
                     </div>
@@ -148,7 +159,7 @@
                     <div class="project-info">
                         <div class="project-type">Interactive quiz</div>
                         <h3>Lebanon Driving Test</h3>
-                        <p>A multiple-choice theoretical driving quiz that helps learners test their knowledge and receive instant feedback.</p>
+                        <p>A multiple-choice driving theory quiz that helps learners test their knowledge and receive instant feedback.</p>
                         <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
                         <a href="https://github.com/MichelKachouh/Theoretical-Driving-Test---Lebanon" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
                     </div>
@@ -212,11 +223,11 @@
                 <div>
                     <p class="contact-kicker">Have an idea?</p>
                     <h2>Let’s make something <em>worth using.</em></h2>
-                    <p class="contact-copy">I’m open to collaborations, new opportunities, and conversations about interesting projects.</p>
+                    <p class="contact-copy">I’m open to collaboration, new opportunities, and conversations about interesting projects.</p>
                 </div>
                 <form id="contact-form" action="https://formspree.io/f/mdavkbej" method="POST">
-                    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
-                    <label>Email<input type="email" name="_replyto" placeholder="you@example.com" required></label>
+                    <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+                    <label>Email<input type="email" name="_replyto" placeholder="you@example.com" autocomplete="email" required></label>
                     <label class="message-field">Message<textarea name="message" placeholder="Tell me about your idea..." required></textarea></label>
                     <button type="submit">Send message <span>↗</span></button>
                 </form>
@@ -226,7 +237,7 @@
 
     <footer>
         <a class="logo" href="#top">MK<span>.</span></a>
-        <p>Designed & built by Michel Kachouh.</p>
+        <p>Designed &amp; built by Michel Kachouh.</p>
         <div><a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
     </footer>
     <script src="script.js"></script>
