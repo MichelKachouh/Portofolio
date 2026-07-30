@@ -17,6 +17,54 @@ themeToggle.addEventListener('click', () => {
     localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
 });
 
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    const sendButton = contactForm.querySelector('.send-button');
+    const sendLabel = sendButton.querySelector('.send-label');
+    const formStatus = contactForm.querySelector('.form-status');
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (sendButton.disabled) return;
+
+        sendButton.disabled = true;
+        sendButton.classList.remove('is-sent', 'has-error');
+        sendButton.classList.add('is-sending');
+        sendLabel.textContent = 'Sending';
+        formStatus.textContent = 'Sending your message…';
+        formStatus.className = 'form-status';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' }
+            });
+            if (!response.ok) throw new Error('Message could not be sent');
+
+            contactForm.reset();
+            sendButton.classList.remove('is-sending');
+            sendButton.classList.add('is-sent');
+            formStatus.textContent = 'Message sent — thank you! I’ll get back to you soon.';
+            formStatus.classList.add('is-success');
+
+            setTimeout(() => {
+                sendButton.classList.remove('is-sent');
+                sendButton.disabled = false;
+                sendLabel.textContent = 'Send message';
+            }, 3200);
+        } catch (error) {
+            sendButton.classList.remove('is-sending');
+            sendButton.classList.add('has-error');
+            sendButton.disabled = false;
+            sendLabel.textContent = 'Try again';
+            formStatus.textContent = 'That didn’t send. Please check your connection and try again.';
+            formStatus.classList.add('is-error');
+            setTimeout(() => sendButton.classList.remove('has-error'), 700);
+        }
+    });
+}
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function initMotion() {
@@ -59,18 +107,22 @@ function initMotion() {
 
     document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-    const portrait = document.querySelector('.hero-portrait');
-    if (portrait && window.matchMedia('(pointer: fine)').matches) {
-        portrait.addEventListener('pointermove', (event) => {
-            const bounds = portrait.getBoundingClientRect();
+    const heroPanel = document.querySelector('.hero-panel');
+    if (heroPanel && window.matchMedia('(pointer: fine)').matches) {
+        heroPanel.addEventListener('pointermove', (event) => {
+            const bounds = heroPanel.getBoundingClientRect();
             const x = (event.clientX - bounds.left) / bounds.width - 0.5;
             const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            portrait.style.setProperty('--portrait-x', `${x * 10}px`);
-            portrait.style.setProperty('--portrait-y', `${y * 10}px`);
+            heroPanel.style.setProperty('--panel-rx', `${y * -8}deg`);
+            heroPanel.style.setProperty('--panel-ry', `${x * 10}deg`);
+            heroPanel.style.setProperty('--panel-glow-x', `${(x + 0.5) * 100}%`);
+            heroPanel.style.setProperty('--panel-glow-y', `${(y + 0.5) * 100}%`);
         });
-        portrait.addEventListener('pointerleave', () => {
-            portrait.style.setProperty('--portrait-x', '0px');
-            portrait.style.setProperty('--portrait-y', '0px');
+        heroPanel.addEventListener('pointerleave', () => {
+            heroPanel.style.setProperty('--panel-rx', '0deg');
+            heroPanel.style.setProperty('--panel-ry', '0deg');
+            heroPanel.style.setProperty('--panel-glow-x', '80%');
+            heroPanel.style.setProperty('--panel-glow-y', '10%');
         });
     }
 

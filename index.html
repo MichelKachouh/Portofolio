@@ -35,17 +35,39 @@
                     <a class="button button-secondary" href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
                 </div>
             </div>
-            <div class="hero-portrait">
-                <div class="portrait-frame">
-                    <img src="Images/profile.jpg" alt="Michel Kachouh">
-                </div>
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="portrait-note">
-                    <span class="code-mark">&lt;/&gt;</span>
-                    <span>Learning.<br>Building.<br>Improving.</span>
-                </div>
+            <div class="hero-energy" aria-hidden="true">
+                <span></span><span></span><span></span>
             </div>
+            <aside class="hero-panel" aria-label="How Michel approaches a project">
+                <div class="hero-panel-top">
+                    <span class="panel-label">FROM IDEA TO PRODUCT</span>
+                    <span class="panel-status"><i></i> OPEN TO WORK</span>
+                </div>
+                <div class="panel-intro">
+                    <span class="panel-mark">&lt;/&gt;</span>
+                    <p>I turn early ideas into clear, responsive experiences that are ready for real people to use.</p>
+                </div>
+                <ol class="panel-process">
+                    <li>
+                        <span>01</span>
+                        <div><strong>Shape the idea</strong><p>Clarify the goal, audience, and simplest useful version.</p></div>
+                    </li>
+                    <li>
+                        <span>02</span>
+                        <div><strong>Build the experience</strong><p>Create a clean interface and the logic that powers it.</p></div>
+                    </li>
+                    <li>
+                        <span>03</span>
+                        <div><strong>Refine and deliver</strong><p>Test the details, improve usability, and make it responsive.</p></div>
+                    </li>
+                </ol>
+                <div class="panel-stack">
+                    <span>JavaScript</span>
+                    <span>HTML &amp; CSS</span>
+                    <span>Godot</span>
+                    <span>Firebase</span>
+                </div>
+            </aside>
         </section>
 
         <div class="motion-ticker" aria-hidden="true">
@@ -229,7 +251,13 @@
                     <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
                     <label>Email<input type="email" name="_replyto" placeholder="you@example.com" autocomplete="email" required></label>
                     <label class="message-field">Message<textarea name="message" placeholder="Tell me about your idea..." required></textarea></label>
-                    <button type="submit">Send message <span>↗</span></button>
+                    <button type="submit" class="send-button">
+                        <span class="send-label">Send message</span>
+                        <span class="send-icon" aria-hidden="true">↗</span>
+                        <span class="send-spinner" aria-hidden="true"></span>
+                        <span class="send-check" aria-hidden="true">✓</span>
+                    </button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
