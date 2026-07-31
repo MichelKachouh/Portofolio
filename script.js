@@ -176,21 +176,6 @@ function initMotion() {
         });
     }
 
-    const sections = [...document.querySelectorAll('main section[id]')];
-    const navLinks = [...document.querySelectorAll('.site-header nav a')];
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach((link) => {
-                const active = link.getAttribute('href') === `#${entry.target.id}`;
-                link.classList.toggle('is-active', active);
-                if (active) link.setAttribute('aria-current', 'true');
-                else link.removeAttribute('aria-current');
-            });
-        });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    sections.forEach((section) => navObserver.observe(section));
-
     const scrollProgress = document.createElement('div');
     scrollProgress.className = 'scroll-progress';
     scrollProgress.setAttribute('aria-hidden', 'true');
