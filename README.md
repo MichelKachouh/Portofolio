@@ -13,7 +13,7 @@ The site introduces who I am, highlights selected projects from my GitHub profil
 - **Lebanon Driving Test** — An interactive theoretical driving quiz with instant feedback
 - **Casino App** — A browser-based betting game with an interactive interface
 - **Password Generator** — A utility for generating and copying randomized passwords
-- **Unit Converter** — A tool for converting common mass, volume, and length measurements
+- **PitStop** — A local-first vehicle maintenance dashboard with service history, mileage alerts, and backup/restore
 
 More projects and programming exercises are available on my [GitHub profile](https://github.com/MichelKachouh).
 

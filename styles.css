@@ -507,14 +507,21 @@ h1 em,h2 em{
 .lock{position:absolute;top:53%;left:50%;display:grid;place-items:center;width:145px;height:105px;border-radius:18px;background:currentColor;transform:translate(-50%,-50%)}
 .lock i{position:absolute;bottom:90%;width:85px;height:75px;border:16px solid currentColor;border-bottom:0;border-radius:50px 50px 0 0}
 .lock b{color:var(--card);font-size:1.7rem;letter-spacing:.2em}
-.convert-symbol{position:absolute;top:48%;left:50%;font-size:9rem;line-height:1;transform:translate(-50%,-50%) rotate(-12deg)}
+.pitstop-car{position:absolute;top:51%;left:50%;width:190px;height:78px;border:3px solid currentColor;border-radius:28px 42px 17px 17px;transform:translate(-50%,-50%)}
+.pitstop-car::before{content:"";position:absolute;left:37px;bottom:75px;width:103px;height:50px;border:3px solid currentColor;border-bottom:0;border-radius:58px 58px 0 0;transform:skewX(-12deg)}
+.pitstop-car::after{content:"";position:absolute;right:18px;top:23px;width:22px;height:8px;border-radius:999px;background:currentColor}
+.pitstop-car i,.pitstop-car b{position:absolute;bottom:-21px;width:38px;height:38px;border:8px solid var(--card);border-radius:50%;background:currentColor}
+.pitstop-car i{left:25px}.pitstop-car b{right:25px}
+.pitstop-car span{position:absolute;left:79px;top:14px;width:34px;height:34px;border:3px solid currentColor;border-radius:50%}
+.pitstop-car span::before,.pitstop-car span::after{content:"";position:absolute;top:50%;left:50%;width:22px;height:3px;background:currentColor;transform:translate(-50%,-50%)}
+.pitstop-car span::after{transform:translate(-50%,-50%) rotate(90deg)}
 .project-card:hover .med-symbol{animation:symbol-breathe 1.4s ease-in-out infinite}
 .project-card:hover .game-scene b{animation:character-hop .65s ease-in-out infinite alternate}
 .project-card:hover .note-stack{animation:note-wiggle .8s ease-in-out infinite alternate}
 .project-card:hover .road-sign{animation:sign-sway 1s ease-in-out infinite alternate}
 .project-card:hover .casino-chip{animation:chip-spin 3s linear infinite}
 .project-card:hover .lock i{animation:lock-open .9s ease-in-out infinite alternate}
-.project-card:hover .convert-symbol{animation:convert-swap .9s ease-in-out infinite alternate}
+.project-card:hover .pitstop-car{animation:car-idle .7s ease-in-out infinite alternate}
 .github-banner{
     display:flex;
     justify-content:space-between;
@@ -764,7 +771,7 @@ body.dark-mode .github-banner:focus-visible{
 @keyframes sign-sway{to{transform:translate(-50%,-50%) rotate(4deg)}}
 @keyframes chip-spin{to{transform:translate(-50%,-50%) rotate(368deg)}}
 @keyframes lock-open{to{transform:translateY(-12px) rotate(-7deg)}}
-@keyframes convert-swap{to{transform:translate(-50%,-50%) rotate(12deg) scale(1.08)}}
+@keyframes car-idle{to{transform:translate(-50%,calc(-50% - 5px)) rotate(-1deg)}}
 @media(max-width:850px){
     .hero{grid-template-columns:1fr;gap:48px;min-height:auto;padding-top:75px}
     .hero-panel{width:100%;max-width:620px}
