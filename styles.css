@@ -191,7 +191,23 @@ main,footer{width:min(1440px,calc(100% - 56px));margin-inline:auto}
 .tag-web{right:30%;top:17%;animation-delay:-1s}
 .tag-games{right:3%;bottom:25%;animation-delay:-2.6s}
 .tag-apps{right:35%;bottom:12%;animation-delay:-.3s}
-.hero-energy{position:absolute;z-index:1;right:-3vw;top:50%;width:min(48vw,560px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.hero-energy{position:absolute;z-index:1;right:-3vw;top:50%;width:min(48vw,560px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;transition:opacity .4s}
+.hero-scene{
+    position:absolute;
+    z-index:1;
+    right:2%;
+    top:50%;
+    width:min(30vw,380px);
+    aspect-ratio:1;
+    transform:translateY(-50%);
+    pointer-events:none;
+    display:block;
+    mask-image:radial-gradient(circle,#000 55%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 78%);
+}
+.has-3d-scene .hero-energy{opacity:0}
+@media(max-width:1100px){.hero-scene{width:min(24vw,280px)}}
+@media(max-width:850px){.hero-scene{display:none}}
 .hero-energy span{position:absolute;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:42% 58% 62% 38% / 45% 35% 65% 55%;animation:energy-orbit 13s linear infinite}
 .hero-energy span:nth-child(1){inset:2%;box-shadow:0 0 80px rgba(139,16,31,.18)}
 .hero-energy span:nth-child(2){inset:14%;animation-duration:9s;animation-direction:reverse;border-style:dashed}
