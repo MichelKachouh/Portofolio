@@ -102,7 +102,16 @@ h1,h2,h3{text-wrap:balance}
     margin:0;
     padding:20px max(24px,calc((100vw - 1180px) / 2));
     pointer-events:none;
+    background:transparent;
+    backdrop-filter:blur(0);
+    box-shadow:0 0 0 0 transparent;
+    transition:background .3s,backdrop-filter .3s,box-shadow .3s;
     animation:header-drop .7s .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.site-header.is-scrolled{
+    background:color-mix(in srgb,var(--bg) 82%,transparent);
+    backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(16,24,40,.08);
 }
 .logo{
     justify-self:start;
@@ -195,19 +204,17 @@ main,footer{width:min(1440px,calc(100% - 56px));margin-inline:auto}
 .hero-scene{
     position:absolute;
     z-index:1;
-    right:2%;
-    top:50%;
-    width:min(30vw,380px);
+    right:5%;
+    bottom:3%;
+    width:min(17vw,200px);
     aspect-ratio:1;
-    transform:translateY(-50%);
     pointer-events:none;
     display:block;
-    mask-image:radial-gradient(circle,#000 55%,transparent 78%);
-    -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 78%);
+    mask-image:radial-gradient(circle,#000 60%,transparent 85%);
+    -webkit-mask-image:radial-gradient(circle,#000 60%,transparent 85%);
 }
 .has-3d-scene .hero-energy{opacity:0}
-@media(max-width:1100px){.hero-scene{width:min(24vw,280px)}}
-@media(max-width:850px){.hero-scene{display:none}}
+@media(max-width:1200px){.hero-scene{display:none}}
 .hero-energy span{position:absolute;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:42% 58% 62% 38% / 45% 35% 65% 55%;animation:energy-orbit 13s linear infinite}
 .hero-energy span:nth-child(1){inset:2%;box-shadow:0 0 80px rgba(139,16,31,.18)}
 .hero-energy span:nth-child(2){inset:14%;animation-duration:9s;animation-direction:reverse;border-style:dashed}
@@ -483,7 +490,7 @@ h1 em,h2 em{
 .project-info p{max-width:55ch;min-height:82px;margin:14px 0 22px;color:var(--muted);font-size:.91rem;line-height:1.7}
 .tags{margin-bottom:27px}
 .tags li{padding:7px 10px;color:var(--ink);background:var(--bg);font-weight:500}
-.project-info>a{display:inline-flex;gap:8px;border-bottom:1px solid currentColor;font-size:.84rem;font-weight:800;text-decoration:none}
+.project-info>a{display:inline-flex;align-items:center;gap:8px;padding:12px 2px;margin:-12px -2px;border-bottom:1px solid currentColor;font-size:.84rem;font-weight:800;text-decoration:none}
 .project-info>a span{transition:transform .2s}
 .project-info>a:hover span{transform:translate(3px,-3px)}
 .theme-teal{--card:#56d6bd;--card-ink:#082f2b}

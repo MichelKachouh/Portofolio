@@ -181,11 +181,13 @@ function initMotion() {
     scrollProgress.setAttribute('aria-hidden', 'true');
     document.body.prepend(scrollProgress);
 
+    const siteHeader = document.querySelector('.site-header');
     let scrollTicking = false;
     function updateScrollProgress() {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
         const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
         scrollProgress.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
+        siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
         scrollTicking = false;
     }
     window.addEventListener('scroll', () => {
