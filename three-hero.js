@@ -1,12 +1,10 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
+// A calm network of connected points that turns slowly and follows the pointer.
 const canvas = document.getElementById('hero-scene');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isSmallViewport = window.matchMedia('(max-width: 850px)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (canvas && !prefersReducedMotion && !isSmallViewport) {
-    initHeroScene(canvas);
-}
+if (canvas) initHeroScene(canvas);
 
 function initHeroScene(canvas) {
     let renderer;
@@ -16,46 +14,45 @@ function initHeroScene(canvas) {
         return;
     }
 
-    
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.set(0, 0, 6);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(0, 0, 8);
 
-    function currentAccent() {
-        return getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#8b101f';
-    }
-
+    const accent = new THREE.Color(getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#2748d9');
     const group = new THREE.Group();
     scene.add(group);
 
-    const geometry = new THREE.IcosahedronGeometry(2, 1);
-    const material = new THREE.MeshBasicMaterial({
-        color: currentAccent(),
-        wireframe: true,
-        transparent: true,
-        opacity: 0.55
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    group.add(mesh);
-
-    const coreGeometry = new THREE.IcosahedronGeometry(0.9, 0);
-    const coreMaterial = new THREE.MeshBasicMaterial({
-        color: currentAccent(),
-        wireframe: true,
-        transparent: true,
-        opacity: 0.35
-    });
-    const core = new THREE.Mesh(coreGeometry, coreMaterial);
-    group.add(core);
-
-    function syncColor() {
-        const color = new THREE.Color(currentAccent());
-        material.color.copy(color);
-        coreMaterial.color.copy(color);
+    // Points spread evenly over a sphere (Fibonacci spiral), each pushed in or out a little.
+    const count = 72;
+    const points = [];
+    for (let i = 0; i < count; i++) {
+        const y = 1 - (i / (count - 1)) * 2;
+        const ring = Math.sqrt(1 - y * y);
+        const theta = i * Math.PI * (3 - Math.sqrt(5));
+        const radius = 2.4 + Math.sin(i * 12.9898) * 0.35;
+        points.push(new THREE.Vector3(Math.cos(theta) * ring * radius, y * radius, Math.sin(theta) * ring * radius));
     }
 
-    const themeToggle = document.getElementById('dark-light-toggle');
-    themeToggle?.addEventListener('click', () => requestAnimationFrame(syncColor));
+    const linePositions = [];
+    for (let a = 0; a < count; a++) {
+        for (let b = a + 1; b < count; b++) {
+            if (points[a].distanceTo(points[b]) < 1.45) linePositions.push(...points[a].toArray(), ...points[b].toArray());
+        }
+    }
+    const lineGeometry = new THREE.BufferGeometry();
+    lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+    const lineMaterial = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.3 });
+    group.add(new THREE.LineSegments(lineGeometry, lineMaterial));
+
+    const dotGeometry = new THREE.BufferGeometry().setFromPoints(points);
+    const dotMaterial = new THREE.PointsMaterial({ color: accent, size: 0.13, sizeAttenuation: true, transparent: true, opacity: 0.95 });
+    group.add(new THREE.Points(dotGeometry, dotMaterial));
+
+    // A small solid core so the shape has a centre of gravity.
+    const coreGeometry = new THREE.IcosahedronGeometry(0.55, 1);
+    const coreMaterial = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.5 });
+    const core = new THREE.Mesh(coreGeometry, coreMaterial);
+    group.add(core);
 
     let targetX = 0;
     let targetY = 0;
@@ -69,15 +66,23 @@ function initHeroScene(canvas) {
     function resize() {
         const { clientWidth, clientHeight } = canvas;
         if (!clientWidth || !clientHeight) return;
-        renderer.setSize(clientWidth, clientHeight, false);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(clientWidth, clientHeight, false);
         camera.aspect = clientWidth / clientHeight;
+        // Keep the whole network in view on wide and tall frames.
+        camera.position.z = camera.aspect < 1 ? 8 / camera.aspect : 8;
         camera.updateProjectionMatrix();
+        if (reduceMotion) renderer.render(scene, camera);
     }
-
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     resize();
+
+    if (reduceMotion) {
+        group.rotation.set(0.35, 0.6, 0);
+        renderer.render(scene, camera);
+        return;
+    }
 
     let running = true;
     document.addEventListener('visibilitychange', () => {
@@ -85,26 +90,19 @@ function initHeroScene(canvas) {
         if (running) animate();
     });
 
-    let spinY = 0;
-    let spinX = 0;
+    let spin = 0;
     let tiltX = 0;
     let tiltY = 0;
-
     let frameId = null;
     function animate() {
         if (!running) return;
         frameId = requestAnimationFrame(animate);
-
-        spinY += 0.0028;
-        spinX += 0.0012;
-        core.rotation.y -= 0.004;
-
-        tiltY += (targetX * 0.35 - tiltY) * 0.04;
-        tiltX += (-targetY * 0.25 - tiltX) * 0.04;
-
-        group.rotation.y = spinY + tiltY;
-        group.rotation.x = spinX + tiltX;
-
+        spin += 0.0025;
+        core.rotation.y -= 0.006;
+        tiltY += (targetX * 0.4 - tiltY) * 0.04;
+        tiltX += (targetY * 0.3 - tiltX) * 0.04;
+        group.rotation.y = spin + tiltY;
+        group.rotation.x = 0.3 + tiltX;
         renderer.render(scene, camera);
     }
     animate();
@@ -112,9 +110,11 @@ function initHeroScene(canvas) {
     window.addEventListener('beforeunload', () => {
         if (frameId) cancelAnimationFrame(frameId);
         resizeObserver.disconnect();
-        geometry.dispose();
+        lineGeometry.dispose();
+        lineMaterial.dispose();
+        dotGeometry.dispose();
+        dotMaterial.dispose();
         coreGeometry.dispose();
-        material.dispose();
         coreMaterial.dispose();
         renderer.dispose();
     });

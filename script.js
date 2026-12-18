@@ -1,22 +1,3 @@
-// The page opens as a test run: each check runs, then passes, once.
-const run = document.querySelector('[data-run]');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (run && !reduceMotion) {
-    const checks = [...run.querySelectorAll('.check')];
-    const summary = document.querySelector('.summary');
-    run.classList.add('is-running');
-    summary?.classList.add('is-pending');
-    checks.forEach((check, index) => {
-        setTimeout(() => {
-            check.classList.add('is-done');
-            if (index === checks.length - 1) {
-                summary?.classList.remove('is-pending');
-                run.classList.remove('is-running');
-            }
-        }, 450 + index * 320);
-    });
-}
-
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     const sendButton = contactForm.querySelector('.send-button');
