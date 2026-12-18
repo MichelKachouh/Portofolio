@@ -1,3 +1,17 @@
+const themeToggle = document.querySelector('.theme-toggle');
+function syncToggle() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+}
+themeToggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    syncToggle();
+    window.dispatchEvent(new Event('themechange'));
+});
+syncToggle();
+
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     const sendButton = contactForm.querySelector('.send-button');

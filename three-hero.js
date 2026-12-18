@@ -18,7 +18,9 @@ function initHeroScene(canvas) {
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     camera.position.set(0, 0, 8);
 
-    const accent = new THREE.Color(getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#2748d9');
+    const accent = new THREE.Color();
+    const syncColor = () => accent.set(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#b3122f');
+    syncColor();
     const group = new THREE.Group();
     scene.add(group);
 
@@ -53,6 +55,12 @@ function initHeroScene(canvas) {
     const coreMaterial = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.5 });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     group.add(core);
+
+    window.addEventListener('themechange', () => {
+        syncColor();
+        [lineMaterial, dotMaterial, coreMaterial].forEach((m) => m.color.copy(accent));
+        if (reduceMotion) renderer.render(scene, camera);
+    });
 
     let targetX = 0;
     let targetY = 0;

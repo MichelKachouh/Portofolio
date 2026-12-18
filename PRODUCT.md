@@ -29,7 +29,7 @@ Static site hosted on Netlify (plain HTML, CSS, JS; no build step). Contact form
 Name: Michel Kachouh. Monogram "MK." exists (favicon.svg). Voice: plain, direct, short sentences, real numbers.
 
 ## Evidence on Hand
-- Work: HamsterPOS (Feb 2026 – now, full-time): ~50 bugs reported, up to 20 clients/day, ~30 min per issue, 30 clients onboarded in 2 months with SQL, 8 sales, 10 installs, 2 employees trained, HORECA Lebanon 2026 exhibitor. iCT Group Australia (Aug 2025 – Feb 2026, remote). Freelance (Oct 2025 – Jul 2026): Kimo's Garden website (kimo-sgarden.netlify.app), AM Motors admin dashboard. XpertBot internship (Oct 2024 – Feb 2025): bus tracking app, PM.
+- Work: HamsterPOS (Feb 2026 – now, full-time): ~50 bugs reported, up to 20 clients/day, ~30 min per issue, 30 clients onboarded in 2 months with SQL, 8 sales, 10 installs, 2 employees trained, HORECA Lebanon 2026 exhibitor. iCT Group Australia (Aug 2025 – Feb 2026, remote). Freelance (Oct 2025 – Jul 2026): AM Motors admin dashboard (Kimo's Garden was removed from the portfolio and LinkedIn at Michel's request). XpertBot internship (Oct 2024 – Feb 2025): bus tracking app, PM.
 - Projects: Culina (live: culina-recipes.netlify.app), Clausewise, Open PDF Studio, ErrandMate, The Medical AI, Urban Trail.
 - Education: Computer Science at AUL (expected 2028).
 - Absent, never invent: testimonials, client logos, GPA, project metrics beyond the above.
