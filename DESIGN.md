@@ -6,11 +6,11 @@ World: a passed test run. The portfolio reads as a QA test report for the candid
 Restrained, light. Recruiters read it in daytime office light or on a phone.
 - Ground `--bg #eceef2`, sheets `--sheet #ffffff`, ink `--ink #15171c`, secondary text `--muted #565d6b`, hairlines `--line #e1e4ea`.
 - Status colors carry meaning only: pass `#17744b` on `#e3f3ea`, open `#c2302d` on `#fcebe9`, running `#94560a` on `#fdf1dc`.
-- Environment panel (3D scene) is the one dark surface: `#14171d`, wireframe in `--accent #3fd18a`.
+- Environment panel (3D scene, static WebGL label) is the one dark surface: `#14171d`, wireframe in `--accent #3fd18a`.
 
 ## Type
-- Geist (self-hosted, `assets/fonts`) for everything readable. Display 680 weight, tracking -0.035em.
-- Geist Mono only for data: run IDs, ticket IDs, dates, counts, statuses, tech tags.
+- Schibsted Grotesk (self-hosted, `assets/fonts`) for everything readable. Display 680 weight, tracking -0.035em.
+- Martian Mono only for data: run IDs, ticket IDs, dates, counts, statuses, tech tags.
 
 ## Components
 - Status pill: 26px, mono caps, icon + word (PASS, OPEN, LIVE, PRIVATE, REPO).
