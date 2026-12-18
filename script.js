@@ -12,6 +12,18 @@ themeToggle?.addEventListener('click', () => {
 });
 syncToggle();
 
+const navLinks = [...document.querySelectorAll('.topnav a')];
+const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && navTargets.length) {
+    const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navTargets.forEach((el) => spy.observe(el));
+}
+
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     const sendButton = contactForm.querySelector('.send-button');
