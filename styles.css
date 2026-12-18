@@ -2,11 +2,11 @@
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-    --bg:#fff8f8;--surface:#ffffff;--ink:#1c0f13;--body:#3a2a2f;--muted:#6a565c;--line:#efdfe1;--line-strong:#d9c3c7;
+    --bg:#ffffff;--surface:#ffffff;--ink:#1c0f13;--body:#3a2a2f;--muted:#6a565c;--line:#efdfe1;--line-strong:#d9c3c7;
     --accent:#b3122f;--btn:#b3122f;--btn-hover:#8f0e25;--accent-soft:#fdecee;
     --vis-from:#ffffff;--vis-to:#fadadf;--vis-border:#f3c9cf;--card-hover:#e5a6af;
-    --ok:#1b7a4b;--ok-bg:#e7f4ed;--tag-bg:#f6ebed;--input-bg:#fffafa;--input-border:#dcc6ca;--placeholder:#7a6a6e;
-    --danger:#b3261e;--danger-bg:#fdf1f0;--topbar:rgba(255,248,248,.88);
+    --ok:#1b7a4b;--ok-bg:#e7f4ed;--tag-bg:#f6ebed;--input-bg:#ffffff;--input-border:#dcc6ca;--placeholder:#7a6a6e;
+    --danger:#b3261e;--danger-bg:#fdf1f0;--topbar:rgba(255,255,255,.9);
     --ease:cubic-bezier(.22,1,.36,1);
 }
 :root[data-theme="dark"]{

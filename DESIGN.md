@@ -4,7 +4,7 @@ World: a clean, professional one-page résumé site. Plain words, generous space
 
 ## Color
 Crimson and white, with a dark theme in black and crimson. A toggle in the top bar switches them; the first visit follows the device setting and the choice is saved.
-- Light: ground `#fff8f8`, cards `#ffffff`, ink `#1c0f13`, muted `#6a565c`, crimson `--accent #b3122f` (also the button fill).
+- Light: ground `#ffffff`, cards `#ffffff`, ink `#1c0f13`, muted `#6a565c`, crimson `--accent #b3122f` (also the button fill).
 - Dark: ground `#0a0809`, cards `#141011`, ink `#f6eeef`, muted `#a6959a`, text crimson `--accent #ff4d6a`, button fill `#c8102e` with white text.
 - Green only for "Live" and sent states, red only for form errors. All colours are CSS variables in `:root` and `:root[data-theme="dark"]`; the 3D scene reads `--accent` and updates on toggle.
 
