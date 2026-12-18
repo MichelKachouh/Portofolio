@@ -481,7 +481,7 @@ h1 em,h2 em{
 .project-number{position:absolute;top:22px;left:24px;font-family:"DM Mono",monospace;font-size:.72rem}
 .project-number::after{content:"";display:inline-block;width:0;height:1px;margin:0 0 3px 8px;background:currentColor;transition:width .35s ease}
 .project-card:hover .project-number::after{width:28px}
-.art-caption{position:absolute;right:24px;bottom:20px;font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.12em}
+.art-caption{position:absolute;right:24px;bottom:20px;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.12em}
 .project-art>div{translate:var(--art-x,0) var(--art-y,0);transition:translate .35s cubic-bezier(.2,.8,.2,1)}
 .project-info{padding:28px 30px 32px}
 .project-type{margin-bottom:12px;color:var(--muted);font-family:"DM Mono",monospace;font-size:.72rem;font-weight:500;text-transform:uppercase}
