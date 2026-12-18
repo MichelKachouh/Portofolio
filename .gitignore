@@ -1,4 +1,18 @@
-# Private job-search files (contain phone number)
+# Private job-search files (contain contact details)
 Michel-Kachouh-Resume-*
 LinkedIn.md
+
+# Design tool build output
 .impeccable/build/
+
+# Dependencies and tooling
+node_modules/
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

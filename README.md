@@ -1,76 +1,58 @@
-# Michel Kachouh — Developer Portfolio
+# Michel Kachouh: Portfolio
 
-A responsive personal portfolio showcasing my work across web development, interactive tools, and game development.
+A responsive, accessible one-page portfolio for a QA and software engineering internship search, with a Three.js hero, light and dark themes, and a Formspree contact form.
 
-The site introduces who I am, highlights selected projects from my GitHub profile, and provides a simple way to get in touch.
+<!-- Add a screenshot once captured: ![Portfolio preview](docs/preview.png) -->
 
-## Featured Projects
+## Highlights
 
-- **The Medical AI** — An accessible educational website about artificial intelligence in healthcare
-- **Urban Trail** — A third-person 3D parkour game built with Godot 4 and GDScript
-- **Expense Tracker** — An income and expense management app with Firebase persistence
-- **Note Tracker** — A lightweight note-taking tool powered by browser local storage
-- **Lebanon Driving Test** — An interactive theoretical driving quiz with instant feedback
-- **Casino App** — A browser-based betting game with an interactive interface
-- **Password Generator** — A utility for generating and copying randomized passwords
-- **PitStop** — A local-first vehicle maintenance dashboard with service history, mileage alerts, and backup/restore
+- Experience, projects and skills on one page, with a downloadable PDF resume
+- Three.js 3D hero that follows the pointer and respects reduced-motion settings
+- Light and dark themes, following the system setting and remembering the choice
+- Contact form with inline validation, sent through Formspree
+- Plain HTML, CSS and JavaScript: no framework and no build step
 
-More projects and programming exercises are available on my [GitHub profile](https://github.com/MichelKachouh).
+## Tech stack
 
-## Features
+HTML5 · CSS3 · JavaScript · Three.js · Formspree · self-hosted Schibsted Grotesk
 
-- Responsive layout for desktop, tablet, and mobile devices
-- Light and dark color themes
-- Automatic system-theme detection
-- Saved theme preference using `localStorage`
-- High-contrast controls, content, and project cards
-- Keyboard-visible focus states
-- Reduced-motion support
-- Direct links to project repositories
-- Contact form powered by Formspree
-- Custom CSS artwork for every featured project
+## Run it locally
 
-## Technologies
+No install is needed. Serve the folder with any static server, because the page loads ES modules and fonts:
 
-- Semantic HTML5
-- Modern CSS3
-- JavaScript
-- CSS Grid and Flexbox
-- Formspree
-- Google Fonts
+```bash
+git clone https://github.com/MichelKachouh/Portofolio.git
+cd Portofolio
+python -m http.server 8000
+```
 
-No framework, package installation, or build process is required.
+Then open http://localhost:8000.
 
-## Project Structure
+## Project structure
 
 ```text
 Portofolio/
-├── Images/
-│   └── profile.jpg
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
+├── assets/fonts/          Self-hosted Schibsted Grotesk (woff2)
+├── index.html             Page content and structure
+├── styles.css             Layout, themes and responsive rules
+├── script.js              Theme toggle and contact form
+├── three-hero.js          Three.js hero scene
+├── favicon.svg
+└── Michel-Kachouh-Resume.pdf
 ```
 
-## Accessibility
+## Projects featured on the site
 
-The portfolio includes:
+- [Culina](https://github.com/MichelKachouh/culina-recipes): accessible recipe app ([live demo](https://culina-recipes.netlify.app))
+- [Clausewise](https://github.com/MichelKachouh/clausewise): contract Q&A assistant
+- [Open PDF Studio](https://github.com/MichelKachouh/open-pdf-studio): open-source desktop PDF editor
+- [Ultron](https://github.com/MichelKachouh/Ultron): desktop AI assistant
+- [Urban Trail](https://github.com/MichelKachouh/Urban-Trail): 3D parkour platformer in Godot 4
 
-- Semantic page landmarks and navigation
-- Descriptive image alternative text
-- Accessible button labels
-- Visible keyboard focus indicators
-- Strong light and dark theme contrast
-- Responsive text and layouts
-- Support for `prefers-reduced-motion`
+## License
+
+Released under the [MIT License](LICENSE). The resume PDF and personal details are not covered by the license.
 
 ## Contact
 
-Interested in working together or discussing a project?
-
-Use the contact form on the portfolio or connect with me through [GitHub](https://github.com/MichelKachouh).
-
-## Author
-
-Designed and developed by **Michel Kachouh**.
+Use the contact form on the site, or reach out on [LinkedIn](https://www.linkedin.com/in/michel-kachouh/).
