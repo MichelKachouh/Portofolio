@@ -2,6 +2,8 @@
 
 A responsive, accessible one-page portfolio for a QA and software engineering internship search, with a Three.js hero, light and dark themes, and a Formspree contact form.
 
+**Live site: [my-101.netlify.app](https://my-101.netlify.app)**
+
 ![Portfolio preview](docs/preview.png)
 
 ## Highlights
