@@ -90,7 +90,7 @@ if (contactForm) {
             sendLabel.textContent = 'Message sent';
             sendButton.classList.remove('is-sending');
             sendButton.classList.add('is-sent');
-            formStatus.textContent = 'Comment posted. Thanks, I’ll reply by email soon.';
+            formStatus.textContent = 'Message sent. Thanks, I’ll reply by email soon.';
             formStatus.classList.add('is-success');
 
             setTimeout(() => {
