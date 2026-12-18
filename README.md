@@ -2,7 +2,7 @@
 
 A responsive, accessible one-page portfolio for a QA and software engineering internship search, with a Three.js hero, light and dark themes, and a Formspree contact form.
 
-<!-- Add a screenshot once captured: ![Portfolio preview](docs/preview.png) -->
+![Portfolio preview](docs/preview.png)
 
 ## Highlights
 
