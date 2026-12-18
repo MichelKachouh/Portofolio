@@ -46,6 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .btn-small{min-height:40px;padding:0 16px;font-size:.92rem}
 
 main{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{overflow-x:clip}
 
 .hero{position:relative;padding:104px 0 80px;min-height:min(86vh,760px)}
 .hero-scene{position:absolute;top:0;right:-8%;width:64%;height:100%;pointer-events:none}
