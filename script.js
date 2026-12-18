@@ -125,6 +125,7 @@ function initMotion() {
 
     const revealGroups = [
         ['.about .section-index', '.about h2', '.about-copy'],
+        ['.experience .section-index', '.experience h2', '.job'],
         ['.projects-header .section-index', '.projects-header h2', '.projects-header > p'],
         ['.project-card'],
         ['.github-banner'],
