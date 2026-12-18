@@ -16,8 +16,7 @@ function initHeroScene(canvas) {
         return;
     }
 
-    document.querySelector('.hero')?.classList.add('has-3d-scene');
-
+    
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.set(0, 0, 6);
@@ -34,7 +33,7 @@ function initHeroScene(canvas) {
         color: currentAccent(),
         wireframe: true,
         transparent: true,
-        opacity: 0.32
+        opacity: 0.55
     });
     const mesh = new THREE.Mesh(geometry, material);
     group.add(mesh);
@@ -44,7 +43,7 @@ function initHeroScene(canvas) {
         color: currentAccent(),
         wireframe: true,
         transparent: true,
-        opacity: 0.18
+        opacity: 0.35
     });
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     group.add(core);

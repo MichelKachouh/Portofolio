@@ -1,21 +1,21 @@
-const themeToggle = document.getElementById('dark-light-toggle');
-const themeLabel = themeToggle.querySelector('.theme-label');
-
-function setTheme(isDark) {
-    document.body.classList.toggle('dark-mode', isDark);
-    themeLabel.textContent = isDark ? 'Light' : 'Dark';
-    themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+// The page opens as a test run: each check runs, then passes, once.
+const run = document.querySelector('[data-run]');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (run && !reduceMotion) {
+    const checks = [...run.querySelectorAll('.check')];
+    const summary = document.querySelector('.summary');
+    run.classList.add('is-running');
+    summary?.classList.add('is-pending');
+    checks.forEach((check, index) => {
+        setTimeout(() => {
+            check.classList.add('is-done');
+            if (index === checks.length - 1) {
+                summary?.classList.remove('is-pending');
+                run.classList.remove('is-running');
+            }
+        }, 450 + index * 320);
+    });
 }
-
-const savedTheme = localStorage.getItem('portfolio-theme');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-setTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
-
-themeToggle.addEventListener('click', () => {
-    const isDark = !document.body.classList.contains('dark-mode');
-    setTheme(isDark);
-    localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
-});
 
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
@@ -95,7 +95,7 @@ if (contactForm) {
             sendLabel.textContent = 'Message sent';
             sendButton.classList.remove('is-sending');
             sendButton.classList.add('is-sent');
-            formStatus.textContent = 'Message sent — thank you! I’ll get back to you soon.';
+            formStatus.textContent = 'Comment posted. Thanks, I’ll reply by email soon.';
             formStatus.classList.add('is-success');
 
             setTimeout(() => {
@@ -115,161 +115,3 @@ if (contactForm) {
     });
 }
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function initMotion() {
-    if (prefersReducedMotion.matches) {
-        document.documentElement.classList.add('motion-ready');
-        return;
-    }
-
-    const revealGroups = [
-        ['.about .section-index', '.about h2', '.about-copy'],
-        ['.experience .section-index', '.experience h2', '.job'],
-        ['.projects-header .section-index', '.projects-header h2', '.projects-header > p'],
-        ['.project-card'],
-        ['.github-banner'],
-        ['.contact .section-index', '.contact-kicker', '.contact h2', '.contact-copy', '#contact-form'],
-        ['footer']
-    ];
-
-    revealGroups.forEach((selectors) => {
-        const elements = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
-        elements.forEach((element, index) => {
-            element.classList.add('reveal');
-            element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 90}ms`);
-        });
-    });
-
-    document.documentElement.classList.add('motion-ready');
-
-    const pageWipe = document.createElement('div');
-    pageWipe.className = 'page-wipe';
-    pageWipe.setAttribute('aria-hidden', 'true');
-    document.body.append(pageWipe);
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
-
-    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
-
-    const heroPanel = document.querySelector('.hero-panel');
-    if (heroPanel && window.matchMedia('(pointer: fine)').matches) {
-        heroPanel.addEventListener('pointermove', (event) => {
-            const bounds = heroPanel.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            heroPanel.style.setProperty('--panel-rx', `${y * -8}deg`);
-            heroPanel.style.setProperty('--panel-ry', `${x * 10}deg`);
-            heroPanel.style.setProperty('--panel-glow-x', `${(x + 0.5) * 100}%`);
-            heroPanel.style.setProperty('--panel-glow-y', `${(y + 0.5) * 100}%`);
-        });
-        heroPanel.addEventListener('pointerleave', () => {
-            heroPanel.style.setProperty('--panel-rx', '0deg');
-            heroPanel.style.setProperty('--panel-ry', '0deg');
-            heroPanel.style.setProperty('--panel-glow-x', '80%');
-            heroPanel.style.setProperty('--panel-glow-y', '10%');
-        });
-    }
-
-    const scrollProgress = document.createElement('div');
-    scrollProgress.className = 'scroll-progress';
-    scrollProgress.setAttribute('aria-hidden', 'true');
-    document.body.prepend(scrollProgress);
-
-    const siteHeader = document.querySelector('.site-header');
-    let scrollTicking = false;
-    function updateScrollProgress() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-        scrollProgress.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
-        siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
-        scrollTicking = false;
-    }
-    window.addEventListener('scroll', () => {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        requestAnimationFrame(updateScrollProgress);
-    }, { passive: true });
-    updateScrollProgress();
-
-    if (window.matchMedia('(min-width: 851px) and (pointer: fine)').matches) {
-        let parallaxTicking = false;
-        function updateParallax() {
-            const scrollY = window.scrollY;
-            const heroProgress = Math.min(scrollY / Math.max(window.innerHeight, 1), 1);
-            document.documentElement.style.setProperty('--hero-scroll', heroProgress.toFixed(3));
-            document.documentElement.style.setProperty('--page-scroll-y', `${scrollY}px`);
-            parallaxTicking = false;
-        }
-        window.addEventListener('scroll', () => {
-            if (parallaxTicking) return;
-            parallaxTicking = true;
-            requestAnimationFrame(updateParallax);
-        }, { passive: true });
-        updateParallax();
-    } else {
-        document.documentElement.style.setProperty('--hero-scroll', '0');
-        document.documentElement.style.setProperty('--page-scroll-y', '0px');
-    }
-
-    if (window.matchMedia('(pointer: fine)').matches) {
-        const spotlight = document.createElement('div');
-        spotlight.className = 'cursor-spotlight';
-        spotlight.setAttribute('aria-hidden', 'true');
-        document.body.append(spotlight);
-
-        window.addEventListener('pointermove', (event) => {
-            spotlight.style.setProperty('--cursor-x', `${event.clientX}px`);
-            spotlight.style.setProperty('--cursor-y', `${event.clientY}px`);
-            spotlight.classList.add('is-active');
-        }, { passive: true });
-        document.documentElement.addEventListener('mouseleave', () => spotlight.classList.remove('is-active'));
-
-        document.querySelectorAll('.project-card').forEach((card) => {
-            card.addEventListener('pointermove', (event) => {
-                const bounds = card.getBoundingClientRect();
-                const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-                const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-                card.style.setProperty('--tilt-x', `${y * -4}deg`);
-                card.style.setProperty('--tilt-y', `${x * 5}deg`);
-                card.style.setProperty('--glow-x', `${(x + 0.5) * 100}%`);
-                card.style.setProperty('--glow-y', `${(y + 0.5) * 100}%`);
-                card.style.setProperty('--art-x', `${x * -10}px`);
-                card.style.setProperty('--art-y', `${y * -10}px`);
-            });
-            card.addEventListener('pointerleave', () => {
-                card.style.setProperty('--tilt-x', '0deg');
-                card.style.setProperty('--tilt-y', '0deg');
-                card.style.setProperty('--art-x', '0px');
-                card.style.setProperty('--art-y', '0px');
-            });
-        });
-
-        document.querySelectorAll('.button, form button').forEach((button) => {
-            button.addEventListener('pointermove', (event) => {
-                const bounds = button.getBoundingClientRect();
-                const x = event.clientX - bounds.left - bounds.width / 2;
-                const y = event.clientY - bounds.top - bounds.height / 2;
-                button.style.setProperty('--magnet-x', `${x * 0.12}px`);
-                button.style.setProperty('--magnet-y', `${y * 0.18}px`);
-            });
-            button.addEventListener('pointerleave', () => {
-                button.style.setProperty('--magnet-x', '0px');
-                button.style.setProperty('--magnet-y', '0px');
-            });
-        });
-    }
-
-    document.querySelectorAll('.skill-row li, .tags li').forEach((chip) => {
-        chip.addEventListener('pointerenter', () => chip.classList.add('is-bouncing'));
-        chip.addEventListener('animationend', () => chip.classList.remove('is-bouncing'));
-    });
-}
-
-initMotion();

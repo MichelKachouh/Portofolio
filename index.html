@@ -4,301 +4,278 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Michel Kachouh: Computer Science student and Technical Support &amp; Account Manager at HamsterPOS, looking for QA and software engineering internships.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="alternate icon" href="favicon.svg">
     <title>Michel Kachouh — QA &amp; Software Engineering</title>
 </head>
 <body>
-    <header class="site-header">
-        <a class="logo" href="#top" aria-label="Michel Kachouh, home">MK<span>.</span></a>
-        <button class="theme-toggle" id="dark-light-toggle" type="button" aria-label="Switch to dark mode">
-            <span class="theme-icon" aria-hidden="true">◐</span>
-            <span class="theme-label">Dark</span>
-        </button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2" fill="currentColor"/></symbol>
+        <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8m-3.5-3.5L8 10.5l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <a class="mark" href="#top" aria-label="Michel Kachouh, back to top">MK<span>.</span></a>
+        <nav class="topnav" aria-label="Sections">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn btn-primary btn-small" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-down"/></svg> Resume
+        </a>
     </header>
 
     <main id="top">
-        <section class="hero">
-            <div class="hero-desktop-details" aria-hidden="true">
-                <span class="hero-ghost-word">SOFTWARE</span>
-                <span class="hero-side-label">MICHEL KACHOUH · PORTFOLIO · 2026</span>
-                <span class="hero-coordinates">QA &amp; SOFTWARE<br>BASED IN LEBANON</span>
-            </div>
-            <div class="hero-float-tags" aria-hidden="true">
-                <span class="hero-float-tag tag-web">QA / TESTING</span>
-                <span class="hero-float-tag tag-games">JAVA / SQL</span>
-                <span class="hero-float-tag tag-apps">APPS / TOOLS</span>
-            </div>
-            <div class="hero-copy">
-                <p class="hero-name">Michel Kachouh <span>QA &amp; Software · Lebanon</span></p>
-                <p class="kicker"><span></span> Open to QA and software engineering internships</p>
-                <h1>I test software, support its users, and <em>build my own.</em></h1>
-                <p class="hero-intro">I’m Michel, a Computer Science student at AUL and Technical Support &amp; Account Manager at HamsterPOS, where I reported about 50 bugs on the new version of our POS platform.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
-                    <a class="button button-secondary" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">Resume <span>↓</span></a>
-                    <a class="button button-secondary" href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+        <section class="run" aria-labelledby="run-title">
+            <div class="run-sheet">
+                <h1 id="run-title">Michel Kachouh, <span>QA &amp; software engineering intern</span></h1>
+                <dl class="run-meta">
+                    <div><dt>Run</dt><dd class="mono">candidate/michel-kachouh</dd></div>
+                    <div><dt>Location</dt><dd>Baabda, Lebanon · remote or hybrid</dd></div>
+                    <div><dt>Now</dt><dd>Technical Support &amp; Account Manager, HamsterPOS</dd></div>
+                </dl>
+
+                <div class="summary">
+                    <div class="summary-bar" aria-hidden="true"><i class="seg seg-pass"></i><i class="seg seg-open"></i></div>
+                    <p class="summary-text mono"><span class="c-pass">5 passed</span> · <span class="c-open">1 open</span> · 0 failed</p>
                 </div>
-            </div>
-            <div class="hero-energy" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </div>
-            <canvas class="hero-scene" id="hero-scene" aria-hidden="true"></canvas>
-            <aside class="hero-panel" aria-label="How Michel approaches a project">
-                <div class="hero-panel-top">
-                    <span class="panel-label">FROM IDEA TO PRODUCT</span>
-                    <span class="panel-status"><i></i> OPEN TO WORK</span>
-                </div>
-                <div class="panel-intro">
-                    <span class="panel-mark">&lt;/&gt;</span>
-                    <p>I design the system, build it with AI coding tools, then test it the way a real user would break it.</p>
-                </div>
-                <ol class="panel-process">
-                    <li>
-                        <span>01</span>
-                        <div><strong>Design the system</strong><p>Architecture, features and the data model, before any code.</p></div>
+
+                <ol class="checks" data-run>
+                    <li class="check">
+                        <span class="pill pill-pass"><svg class="icon"><use href="#i-check"/></svg><b>PASS</b></span>
+                        <span class="check-text">Reported about 50 bugs while testing the new version of the HamsterPOS platform</span>
                     </li>
-                    <li>
-                        <span>02</span>
-                        <div><strong>Build with AI tools</strong><p>Turn the design into working software with Claude Code.</p></div>
+                    <li class="check">
+                        <span class="pill pill-pass"><svg class="icon"><use href="#i-check"/></svg><b>PASS</b></span>
+                        <span class="check-text">Supports up to 20 POS clients a day, most issues solved in about 30 minutes</span>
                     </li>
-                    <li>
-                        <span>03</span>
-                        <div><strong>Test and report</strong><p>Find the bugs, write them up clearly, and check the fix.</p></div>
+                    <li class="check">
+                        <span class="pill pill-pass"><svg class="icon"><use href="#i-check"/></svg><b>PASS</b></span>
+                        <span class="check-text">Onboarded 30 clients in two months with SQL queries</span>
+                    </li>
+                    <li class="check">
+                        <span class="pill pill-pass"><svg class="icon"><use href="#i-check"/></svg><b>PASS</b></span>
+                        <span class="check-text">Designs his own apps and builds them with AI coding tools</span>
+                    </li>
+                    <li class="check">
+                        <span class="pill pill-pass"><svg class="icon"><use href="#i-check"/></svg><b>PASS</b></span>
+                        <span class="check-text">Computer Science student at AUL, strongest in Java and SQL</span>
+                    </li>
+                    <li class="check check-open">
+                        <span class="pill pill-open"><svg class="icon"><use href="#i-dot"/></svg><b>OPEN</b></span>
+                        <div class="check-text">
+                            <span class="ticket-id mono">QA-001</span> Hire a QA or software engineering intern
+                            <div class="ticket-actions">
+                                <a class="btn btn-primary" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-down"/></svg> Download resume</a>
+                                <a class="btn btn-ghost" href="#contact">Comment on this ticket</a>
+                            </div>
+                        </div>
                     </li>
                 </ol>
-                <div class="panel-stack">
-                    <span>Java</span>
-                    <span>SQL</span>
-                    <span>Testing</span>
-                    <span>Claude Code</span>
-                </div>
+            </div>
+
+            <aside class="env" aria-label="Test environment">
+                <div class="env-head mono"><span>Environment</span><span class="env-live"><i></i>live</span></div>
+                <canvas class="env-scene" id="hero-scene" aria-hidden="true"></canvas>
+                <dl class="env-list mono">
+                    <div><dt>languages</dt><dd>Java, SQL, C++, JavaScript</dd></div>
+                    <div><dt>tools</dt><dd>Git, GitHub, MySQL, Claude Code</dd></div>
+                    <div><dt>it</dt><dd>Active Directory, Microsoft 365, Entra ID</dd></div>
+                    <div><dt>speaks</dt><dd>English, Arabic, French (basic)</dd></div>
+                </dl>
             </aside>
         </section>
 
-        <div class="motion-ticker" aria-hidden="true">
-            <div class="motion-ticker-track">
-                <div class="motion-ticker-group">
-                    <span>QA TESTING</span><i>✦</i><span>SOFTWARE ENGINEERING</span><i>✦</i><span>TECHNICAL SUPPORT</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i>
-                </div>
-                <div class="motion-ticker-group">
-                    <span>QA TESTING</span><i>✦</i><span>SOFTWARE ENGINEERING</span><i>✦</i><span>TECHNICAL SUPPORT</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i>
-                </div>
-            </div>
-        </div>
+        <section class="block" id="experience" aria-labelledby="exp-title">
+            <header class="block-head">
+                <h2 id="exp-title">Test suites</h2>
+                <p>Every job, and what passed there.</p>
+            </header>
 
-        <section class="about" id="about">
-            <div class="section-index">01 / ABOUT</div>
-            <div class="about-content">
-                <h2>I see software<br>from both sides.</h2>
-                <div class="about-copy">
-                    <p>By day I support up to 20 POS clients a day at HamsterPOS, so I see exactly where software breaks for real people. That’s what got me into testing: I reported about 50 bugs on the new version of our platform.</p>
-                    <p>On the side I design apps and build them with AI coding tools: a recipe app that works offline, a contract Q&amp;A tool for Arabic and English, a desktop PDF editor and a Java desktop app. I’m studying Computer Science at AUL, and my strongest languages are Java and SQL.</p>
-                    <ul class="skill-row" aria-label="Core skills">
-                        <li>Java</li>
-                        <li>SQL (MySQL)</li>
-                        <li>Manual testing</li>
-                        <li>Bug reporting</li>
-                        <li>C++</li>
-                        <li>JavaScript</li>
-                        <li>Git &amp; GitHub</li>
-                        <li>Microsoft 365</li>
-                        <li>Claude Code</li>
-                    </ul>
-                </div>
-            </div>
+            <article class="suite">
+                <header class="suite-head">
+                    <div>
+                        <h3>Technical Support &amp; Account Manager</h3>
+                        <p class="suite-org">HamsterPOS · Lebanon · Full-time</p>
+                    </div>
+                    <p class="suite-meta mono"><span>Feb 2026 – now</span><span class="c-pass">5/5 passed</span></p>
+                </header>
+                <ul class="suite-checks">
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Tested the new version of the HamsterPOS platform and reported about 50 bugs to the development team.</li>
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Support up to 20 POS clients a day and solve most issues in about 30 minutes.</li>
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Onboarded 30 clients in two months by loading their menus and data with SQL queries and Claude skills I built for data entry.</li>
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Closed 8 sales on client visits, installed the system on site for 10 clients and trained 2 new employees.</li>
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Exhibited for HamsterPOS at HORECA Lebanon, demoing our POS to restaurant and cafe owners.</li>
+                </ul>
+            </article>
+
+            <article class="suite">
+                <header class="suite-head">
+                    <div>
+                        <h3>Freelance Web Developer</h3>
+                        <p class="suite-org">Remote · Freelance</p>
+                    </div>
+                    <p class="suite-meta mono"><span>Oct 2025 – Jul 2026</span><span class="c-pass">2/2 passed</span></p>
+                </header>
+                <ul class="suite-checks">
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg><span>Kimo’s Garden, a restaurant in Kahale: website with a searchable menu and an admin panel (<a href="https://kimo-sgarden.netlify.app" target="_blank" rel="noopener noreferrer">kimo-sgarden.netlify.app</a>).</span></li>
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>AM Motors, a car showroom: built the admin dashboard with a partner.</li>
+                </ul>
+            </article>
+
+            <article class="suite">
+                <header class="suite-head">
+                    <div>
+                        <h3>Information Technology Specialist</h3>
+                        <p class="suite-org">iCT Group Australia · Remote · Full-time</p>
+                    </div>
+                    <p class="suite-meta mono"><span>Aug 2025 – Feb 2026</span><span class="c-pass">1/1 passed</span></p>
+                </header>
+                <ul class="suite-checks">
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Onboarded and offboarded users with Active Directory, Microsoft 365, Entra ID and Exchange, for about 3 client companies a shift.</li>
+                </ul>
+            </article>
+
+            <article class="suite">
+                <header class="suite-head">
+                    <div>
+                        <h3>Project Manager &amp; Mobile Developer Intern</h3>
+                        <p class="suite-org">XpertBot · Internship</p>
+                    </div>
+                    <p class="suite-meta mono"><span>Oct 2024 – Feb 2025</span><span class="c-pass">1/1 passed</span></p>
+                </header>
+                <ul class="suite-checks">
+                    <li><svg class="icon c-pass"><use href="#i-check"/></svg>Worked on a bus tracking mobile app as a developer intern, then led a project team as project manager.</li>
+                </ul>
+            </article>
+
+            <article class="suite suite-quiet">
+                <header class="suite-head">
+                    <div>
+                        <h3>BSc Computer Science</h3>
+                        <p class="suite-org">Arts, Sciences and Technology University in Lebanon (AUL)</p>
+                    </div>
+                    <p class="suite-meta mono"><span>2024 – 2028</span><span class="c-run">in progress</span></p>
+                </header>
+            </article>
         </section>
 
-        <section class="experience" id="experience">
-            <div class="section-index">02 / EXPERIENCE</div>
-            <h2>Where I’ve worked.</h2>
-            <ol class="job-list">
-                <li class="job">
-                    <div class="job-meta"><span>Feb 2026 – Present</span><span>Lebanon · Full-time</span></div>
-                    <div class="job-body">
-                        <h3>Technical Support &amp; Account Manager <em>HamsterPOS</em></h3>
-                        <ul>
-                            <li>Tested the new version of the HamsterPOS platform and reported about 50 bugs to the development team.</li>
-                            <li>Support up to 20 POS clients a day and solve most issues in about 30 minutes.</li>
-                            <li>Onboarded 30 clients in two months by loading their menus and data with SQL queries and Claude skills I built for data entry.</li>
-                            <li>Closed 8 sales on client visits, installed the system on site for 10 clients and trained 2 new employees.</li>
-                            <li>Exhibited for HamsterPOS at HORECA Lebanon, demoing our POS to restaurant and cafe owners.</li>
-                        </ul>
+        <section class="block" id="projects" aria-labelledby="proj-title">
+            <header class="block-head">
+                <h2 id="proj-title">Builds</h2>
+                <p>I design each project myself (architecture, features, data model) and build it with AI coding tools like Claude Code.</p>
+            </header>
+
+            <ol class="builds">
+                <li class="build">
+                    <div class="build-main">
+                        <h3>Culina</h3>
+                        <p>A recipe app with search, filters, offline favourites, shopping lists and a step-by-step cooking mode. Installable, works offline, with automated accessibility checks.</p>
+                        <ul class="tags mono"><li>TypeScript</li><li>PWA</li><li>a11y tests</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-pass"><b>LIVE</b></span>
+                        <a class="build-link" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer">Open the app <svg class="icon"><use href="#i-out"/></svg></a>
                     </div>
                 </li>
-                <li class="job">
-                    <div class="job-meta"><span>Oct 2025 – Jul 2026</span><span>Remote · Freelance</span></div>
-                    <div class="job-body">
-                        <h3>Freelance Web Developer</h3>
-                        <ul>
-                            <li>Kimo’s Garden, a restaurant in Kahale: website with a searchable menu and an admin panel (<a href="https://kimo-sgarden.netlify.app" target="_blank" rel="noopener noreferrer">kimo-sgarden.netlify.app</a>).</li>
-                            <li>AM Motors, a car showroom: built the admin dashboard with a partner.</li>
-                        </ul>
+                <li class="build">
+                    <div class="build-main">
+                        <h3>Clausewise</h3>
+                        <p>Paste a contract in Arabic or English, or drop in a PDF, ask a question, and get an answer taken only from the contract. Runs in a browser, on Windows or in Docker, with automated API tests.</p>
+                        <ul class="tags mono"><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>Docker</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-muted"><svg class="icon"><use href="#i-lock"/></svg><b>PRIVATE</b></span>
+                        <a class="build-link" href="#contact">Demo on request</a>
                     </div>
                 </li>
-                <li class="job">
-                    <div class="job-meta"><span>Aug 2025 – Feb 2026</span><span>Remote · Full-time</span></div>
-                    <div class="job-body">
-                        <h3>Information Technology Specialist <em>iCT Group Australia</em></h3>
-                        <ul>
-                            <li>Onboarded and offboarded users with Active Directory, Microsoft 365, Entra ID and Exchange, for about 3 client companies a shift.</li>
-                        </ul>
+                <li class="build">
+                    <div class="build-main">
+                        <h3>Open PDF Studio</h3>
+                        <p>A free desktop PDF editor for Windows and macOS: view, annotate, edit text, sign, redact, and reorder, merge or extract pages. Installers are built automatically with GitHub Actions.</p>
+                        <ul class="tags mono"><li>Electron</li><li>pdf.js</li><li>pdf-lib</li><li>GitHub Actions</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-muted"><svg class="icon"><use href="#i-lock"/></svg><b>PRIVATE</b></span>
+                        <a class="build-link" href="#contact">Demo on request</a>
                     </div>
                 </li>
-                <li class="job">
-                    <div class="job-meta"><span>Oct 2024 – Feb 2025</span><span>Remote · Internship</span></div>
-                    <div class="job-body">
-                        <h3>Project Manager &amp; Mobile Developer Intern <em>XpertBot</em></h3>
-                        <ul>
-                            <li>Worked on a bus tracking mobile app as a developer intern, then led a project team as project manager.</li>
-                        </ul>
+                <li class="build">
+                    <div class="build-main">
+                        <h3>ErrandMate</h3>
+                        <p>A Windows app for errand lists, reminders and history, with a tray mode and themes. Data lives in a local MySQL database with versioned migrations, and the logic is covered by JUnit tests. University project.</p>
+                        <ul class="tags mono"><li>Java</li><li>JavaFX</li><li>MySQL</li><li>JUnit</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-muted"><svg class="icon"><use href="#i-lock"/></svg><b>PRIVATE</b></span>
+                        <a class="build-link" href="#contact">Demo on request</a>
+                    </div>
+                </li>
+                <li class="build">
+                    <div class="build-main">
+                        <h3>The Medical AI</h3>
+                        <p>A responsive guide to AI in healthcare, its real-world applications, benefits, and risks, with accessibility and human oversight at its core.</p>
+                        <ul class="tags mono"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-repo"><b>REPO</b></span>
+                        <a class="build-link" href="https://github.com/MichelKachouh/The-medical-AI" target="_blank" rel="noopener noreferrer">View code <svg class="icon"><use href="#i-out"/></svg></a>
+                    </div>
+                </li>
+                <li class="build">
+                    <div class="build-main">
+                        <h3>Urban Trail</h3>
+                        <p>A third-person 3D platformer with fluid movement, floating levels, scene transitions, and modular game systems.</p>
+                        <ul class="tags mono"><li>Godot 4</li><li>GDScript</li><li>3D</li></ul>
+                    </div>
+                    <div class="build-side">
+                        <span class="pill pill-repo"><b>REPO</b></span>
+                        <a class="build-link" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View code <svg class="icon"><use href="#i-out"/></svg></a>
                     </div>
                 </li>
             </ol>
+            <a class="more" href="https://github.com/MichelKachouh?tab=repositories" target="_blank" rel="noopener noreferrer">More experiments on GitHub <svg class="icon"><use href="#i-out"/></svg></a>
         </section>
 
-        <section class="projects" id="projects">
-            <div class="projects-header">
-                <div>
-                    <div class="section-index">03 / SELECTED WORK</div>
-                    <h2>Things I’ve built.</h2>
-                </div>
-                <p>I design each project myself (architecture, features, data model) and build it with AI coding tools like Claude Code.</p>
-            </div>
+        <section class="block ticket" id="contact" aria-labelledby="ticket-title">
+            <div class="ticket-card">
+                <header class="ticket-head">
+                    <span class="pill pill-open"><svg class="icon"><use href="#i-dot"/></svg><b>OPEN</b></span>
+                    <h2 id="ticket-title"><span class="mono ticket-id">QA-001</span> Hire a QA or software engineering intern</h2>
+                </header>
+                <dl class="ticket-fields">
+                    <div><dt>Reporter</dt><dd>Michel Kachouh</dd></div>
+                    <div><dt>Assignee</dt><dd>You</dd></div>
+                    <div><dt>Looking for</dt><dd>Paid internship: remote or hybrid in Lebanon, or fully remote abroad</dd></div>
+                    <div><dt>Links</dt><dd><a href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a></dd></div>
+                </dl>
 
-            <div class="project-grid">
-                <article class="project-card project-featured theme-coral">
-                    <div class="project-art">
-                        <span class="project-number">01</span>
-                        <div class="plate" aria-hidden="true"><i></i><i></i><i></i></div>
-                        <span class="art-caption">COOK OFFLINE</span>
+                <form id="contact-form" class="comment" action="https://formspree.io/f/mdavkbej" method="POST" novalidate>
+                    <p class="comment-title">Add a comment</p>
+                    <div class="comment-row">
+                        <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+                        <label>Email<input type="email" name="_replyto" placeholder="you@company.com" autocomplete="email" required></label>
                     </div>
-                    <div class="project-info">
-                        <div class="project-type">Web app · 2026</div>
-                        <h3>Culina</h3>
-                        <p>A recipe app with search, filters, offline favourites, shopping lists and a step-by-step cooking mode. Installable, works offline, with automated accessibility checks.</p>
-                        <ul class="tags"><li>TypeScript</li><li>PWA</li><li>A11y tests</li></ul>
-                        <a href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer">Open the app <span>↗</span></a>
+                    <label>Message<textarea name="message" rows="5" placeholder="Tell me about the role…" required></textarea></label>
+                    <div class="comment-foot">
+                        <button type="submit" class="btn btn-primary send-button"><span class="send-label">Send message</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
                     </div>
-                </article>
-
-                <article class="project-card theme-blue">
-                    <div class="project-art">
-                        <span class="project-number">02</span>
-                        <div class="note-stack" aria-hidden="true"><i></i><i></i><i></i></div>
-                        <span class="art-caption">ASK THE CONTRACT</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-type">AI tool · 2026</div>
-                        <h3>Clausewise</h3>
-                        <p>Paste a contract in Arabic or English, or drop in a PDF, ask a question, and get an answer taken only from the contract. Runs in a browser, on Windows or in Docker, with automated API tests.</p>
-                        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>Docker</li></ul>
-                        <span class="project-private">Private repo · demo on request</span>
-                    </div>
-                </article>
-
-                <article class="project-card theme-pink">
-                    <div class="project-art">
-                        <span class="project-number">03</span>
-                        <div class="pdf-page" aria-hidden="true"><b>PDF</b><i></i><i></i><i></i></div>
-                        <span class="art-caption">EDIT ANY PAGE</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-type">Desktop app · 2026</div>
-                        <h3>Open PDF Studio</h3>
-                        <p>A free desktop PDF editor for Windows and macOS: view, annotate, edit text, sign, redact, and reorder, merge or extract pages. Installers are built automatically with GitHub Actions.</p>
-                        <ul class="tags"><li>Electron</li><li>pdf.js</li><li>pdf-lib</li><li>GitHub Actions</li></ul>
-                        <span class="project-private">Private repo · demo on request</span>
-                    </div>
-                </article>
-
-                <article class="project-card theme-lime">
-                    <div class="project-art">
-                        <span class="project-number">04</span>
-                        <div class="checklist" aria-hidden="true"><i></i><i></i><i></i></div>
-                        <span class="art-caption">NEVER FORGET AN ERRAND</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-type">Java desktop app · University project</div>
-                        <h3>ErrandMate</h3>
-                        <p>A Windows app for errand lists, reminders and history, with a tray mode and themes. Data lives in a local MySQL database with versioned migrations, and the logic is covered by JUnit tests.</p>
-                        <ul class="tags"><li>Java</li><li>JavaFX</li><li>MySQL</li><li>JUnit</li></ul>
-                        <span class="project-private">Private repo · demo on request</span>
-                    </div>
-                </article>
-
-                <article class="project-card theme-teal">
-                    <div class="project-art">
-                        <span class="project-number">05</span>
-                        <div class="med-symbol" aria-hidden="true"><span>+</span></div>
-                        <span class="art-caption">AI × HEALTHCARE</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-type">Educational website</div>
-                        <h3>The Medical AI</h3>
-                        <p>A responsive guide to AI in healthcare, its real-world applications, benefits, and risks, with accessibility and human oversight at its core.</p>
-                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>A11y</li></ul>
-                        <a href="https://github.com/MichelKachouh/The-medical-AI" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
-                    </div>
-                </article>
-
-                <article class="project-card theme-violet">
-                    <div class="project-art game-art">
-                        <span class="project-number">06</span>
-                        <div class="game-scene" aria-hidden="true">
-                            <i></i><i></i><i></i><b></b>
-                        </div>
-                        <span class="art-caption">3D PARKOUR</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-type">Game development</div>
-                        <h3>Urban Trail</h3>
-                        <p>A third-person 3D platformer with fluid movement, floating levels, scene transitions, and modular game systems.</p>
-                        <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>3D</li></ul>
-                        <a href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
-                    </div>
-                </article>
-            </div>
-
-            <a class="github-banner" href="https://github.com/MichelKachouh?tab=repositories" target="_blank" rel="noopener noreferrer">
-                <span>More experiments, exercises, and works in progress live on GitHub.</span>
-                <strong>Explore all repositories ↗</strong>
-            </a>
-        </section>
-
-        <section class="contact" id="contact">
-            <div class="section-index">04 / CONTACT</div>
-            <div class="contact-layout">
-                <div>
-                    <p class="contact-kicker">Have an idea?</p>
-                    <h2>Let’s make something <em>worth using.</em></h2>
-                    <p class="contact-copy">I’m looking for a paid QA or software engineering internship: remote or hybrid in Lebanon, or fully remote abroad. Send me a message or find me on <a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
-                </div>
-                <form id="contact-form" action="https://formspree.io/f/mdavkbej" method="POST" novalidate>
-                    <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
-                    <label>Email<input type="email" name="_replyto" placeholder="you@example.com" autocomplete="email" required></label>
-                    <label class="message-field">Message<textarea name="message" placeholder="Tell me about your idea..." required></textarea></label>
-                    <button type="submit" class="send-button">
-                        <span class="send-label">Send message</span>
-                        <span class="send-icon" aria-hidden="true">↗</span>
-                        <span class="send-spinner" aria-hidden="true"></span>
-                        <span class="send-check" aria-hidden="true">✓</span>
-                    </button>
-                    <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
     </main>
 
-    <footer>
-        <a class="logo" href="#top">MK<span>.</span></a>
-        <p>Designed &amp; built by Michel Kachouh.</p>
-        <div><a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a><a href="#top">Back to top ↑</a></div>
+    <footer class="foot mono">
+        <span>Run finished · candidate/michel-kachouh</span>
+        <span><a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#top">Back to top</a></span>
     </footer>
+
     <script src="script.js"></script>
     <script type="module" src="three-hero.js"></script>
 </body>
