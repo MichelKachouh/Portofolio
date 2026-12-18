@@ -56,9 +56,23 @@ function initHeroScene(canvas) {
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
     group.add(core);
 
+    // A thin orbit ring around the network with one small body travelling along it.
+    const ringCurve = new THREE.EllipseCurve(0, 0, 3.7, 1.5, 0, Math.PI * 2);
+    const ringGeometry = new THREE.BufferGeometry().setFromPoints(ringCurve.getPoints(160));
+    const ringMaterial = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.55 });
+    const ring = new THREE.LineLoop(ringGeometry, ringMaterial);
+    ring.rotation.set(1.15, 0.2, 0.45);
+    scene.add(ring);
+    const moonGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+    const moonMaterial = new THREE.MeshBasicMaterial({ color: accent });
+    const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+    ring.add(moon);
+    const placeMoon = (angle) => moon.position.set(Math.cos(angle) * 3.7, Math.sin(angle) * 1.5, 0);
+    placeMoon(0.8);
+
     window.addEventListener('themechange', () => {
         syncColor();
-        [lineMaterial, dotMaterial, coreMaterial].forEach((m) => m.color.copy(accent));
+        [lineMaterial, dotMaterial, coreMaterial, ringMaterial, moonMaterial].forEach((m) => m.color.copy(accent));
         if (reduceMotion) renderer.render(scene, camera);
     });
 
@@ -99,6 +113,7 @@ function initHeroScene(canvas) {
     });
 
     let spin = 0;
+    let moonAngle = 0.8;
     let tiltX = 0;
     let tiltY = 0;
     let frameId = null;
@@ -107,6 +122,8 @@ function initHeroScene(canvas) {
         frameId = requestAnimationFrame(animate);
         spin += 0.0025;
         core.rotation.y -= 0.006;
+        moonAngle += 0.012;
+        placeMoon(moonAngle);
         tiltY += (targetX * 0.4 - tiltY) * 0.04;
         tiltX += (targetY * 0.3 - tiltX) * 0.04;
         group.rotation.y = spin + tiltY;
@@ -124,6 +141,10 @@ function initHeroScene(canvas) {
         dotMaterial.dispose();
         coreGeometry.dispose();
         coreMaterial.dispose();
+        ringGeometry.dispose();
+        ringMaterial.dispose();
+        moonGeometry.dispose();
+        moonMaterial.dispose();
         renderer.dispose();
     });
 }
