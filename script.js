@@ -122,3 +122,26 @@ if (contactForm) {
     });
 }
 
+
+const revealSelector = '.block-head, .fact, .about-text, .about-list div, .job, .case, .skill-card, .comment, .contact-intro';
+const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && motionOk) {
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.skill-card .chips li').forEach((li) => {
+        li.style.setProperty('--i-n', [...li.parentElement.children].indexOf(li));
+    });
+    const targets = [...document.querySelectorAll(revealSelector)];
+    targets.forEach((el) => {
+        el.classList.add('reveal');
+        const siblings = [...el.parentElement.children].filter((c) => c.matches(revealSelector));
+        el.style.setProperty('--d', Math.min(siblings.indexOf(el), 4) * 0.08 + 's');
+    });
+    const reveal = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            reveal.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach((el) => reveal.observe(el));
+}
