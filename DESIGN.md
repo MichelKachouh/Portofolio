@@ -11,11 +11,11 @@ Schibsted Grotesk (self-hosted). Weight 800 for headings, no monospace, no eyebr
 ## Components
 - Hero: name, role, tagline, intro, buttons; a Three.js fan of the project screenshots beside it (below it on phones).
 - Facts: three numbers in one ruled band.
-- Projects: a large screenshot beside the text, alternating sides.
+- Projects: a full-width screenshot with the text in two columns under it.
 - Skills: four plain columns. Experience: date and list. Contact: form without a card.
 
 ## Motion
-The name arrives letter by letter and its letters swell near the pointer. The hero screens spread as you scroll. On large windows the projects stack like a deck. Screenshots wipe open, numbers count up, an "Open" badge follows the pointer over them, buttons lean towards it and the theme opens out from its button. Nothing loops. Reduced motion shows everything still.
+The name arrives letter by letter and its letters swell near the pointer. The hero screens spread as you scroll. Screenshots wipe open, numbers count up, an "Open" badge follows the pointer over them, buttons lean towards it and the theme opens out from its button. Nothing loops. Reduced motion shows everything still.
 
 ## Images
-`assets/work/*.webp`, 1440×900, from each project's repository. Ultron and Urban Trail show interface art, not a screen capture.
+`assets/work/*.webp`, 1440×900, real screenshots of each app in use. PDF Studio and Clausewise show fictional sample documents.
