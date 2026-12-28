@@ -1,150 +1,102 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// A calm network of connected points that turns slowly and follows the pointer.
+// The work itself, fanned out in space. Point at a screen to pull it forward, click to go to it.
 const canvas = document.getElementById('hero-scene');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const work = ['culina', 'clausewise', 'open-pdf-studio', 'ultron', 'urban-trail'];
 
-if (canvas) initHeroScene(canvas);
+if (canvas) init(canvas);
 
-function initHeroScene(canvas) {
+function init(canvas) {
     let renderer;
     try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     } catch {
+        canvas.parentElement.hidden = true;
         return;
     }
-
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 8);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    const stack = new THREE.Group();
+    scene.add(stack);
 
-    const accent = new THREE.Color();
-    const syncColor = () => accent.set(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#b3122f');
-    syncColor();
-    const group = new THREE.Group();
-    scene.add(group);
+    const loader = new THREE.TextureLoader();
+    const shape = new THREE.PlaneGeometry(3.2, 2);
+    const screens = work.map((slug, i) => {
+        const texture = loader.load(`assets/work/${slug}.webp`, () => wake());
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const mesh = new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ map: texture }));
+        // Culina in front, each later project higher, further right and deeper.
+        mesh.userData = { slug, home: new THREE.Vector3(-0.8 + i * 0.5, -0.9 + i * 0.45, 1.6 - i * 0.8) };
+        mesh.position.copy(mesh.userData.home);
+        if (!reduceMotion) mesh.position.add(new THREE.Vector3(4 + i, 0, -i));
+        stack.add(mesh);
+        return mesh;
+    });
+    stack.rotation.set(0.04, -0.34, 0);
 
-    // Points spread evenly over a sphere (Fibonacci spiral), each pushed in or out a little.
-    const count = 72;
-    const points = [];
-    for (let i = 0; i < count; i++) {
-        const y = 1 - (i / (count - 1)) * 2;
-        const ring = Math.sqrt(1 - y * y);
-        const theta = i * Math.PI * (3 - Math.sqrt(5));
-        const radius = 2.4 + Math.sin(i * 12.9898) * 0.35;
-        points.push(new THREE.Vector3(Math.cos(theta) * ring * radius, y * radius, Math.sin(theta) * ring * radius));
+    const pointer = new THREE.Vector2(9, 9);
+    const ray = new THREE.Raycaster();
+    let hovered;
+    let frame;
+
+    function draw() {
+        frame = undefined;
+        ray.setFromCamera(pointer, camera);
+        hovered = ray.intersectObjects(screens)[0]?.object;
+        const inside = pointer.x < 9;
+        // Scrolling away spreads the screens out and swings them round.
+        const room = window.innerWidth < 900 ? 0 : 1;
+        const spread = reduceMotion ? 0 : room * Math.min(Math.max(window.scrollY / (window.innerHeight * 0.8), 0), 1);
+        const turnY = -0.34 + spread * 0.8 + (inside ? pointer.x * 0.12 : 0);
+        const turnX = 0.04 - (inside ? pointer.y * 0.08 : 0);
+        let moving = Math.abs(turnY - stack.rotation.y) + Math.abs(turnX - stack.rotation.x);
+        const ease = reduceMotion ? 1 : 0.08;
+        stack.rotation.y += (turnY - stack.rotation.y) * ease;
+        stack.rotation.x += (turnX - stack.rotation.x) * ease;
+        screens.forEach((screen) => {
+            const target = screen.userData.home.clone();
+            const place = screens.indexOf(screen) - 2;
+            target.x += place * spread * 1.3;
+            target.z += spread * (2 - Math.abs(place)) * 0.6;
+            if (screen === hovered) target.add(new THREE.Vector3(-0.35, 0.15, 0.7));
+            moving += screen.position.distanceTo(target);
+            screen.position.lerp(target, ease);
+        });
+        renderer.render(scene, camera);
+        // Stops drawing once everything has settled.
+        if (moving > 0.002) wake();
+    }
+    function wake() {
+        frame ??= requestAnimationFrame(draw);
     }
 
-    const linePositions = [];
-    for (let a = 0; a < count; a++) {
-        for (let b = a + 1; b < count; b++) {
-            if (points[a].distanceTo(points[b]) < 1.45) linePositions.push(...points[a].toArray(), ...points[b].toArray());
-        }
+    function aim(event) {
+        const box = canvas.getBoundingClientRect();
+        pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
+        wake();
     }
-    const lineGeometry = new THREE.BufferGeometry();
-    lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.3 });
-    group.add(new THREE.LineSegments(lineGeometry, lineMaterial));
-
-    const dotGeometry = new THREE.BufferGeometry().setFromPoints(points);
-    const dotMaterial = new THREE.PointsMaterial({ color: accent, size: 0.13, sizeAttenuation: true, transparent: true, opacity: 0.95 });
-    group.add(new THREE.Points(dotGeometry, dotMaterial));
-
-    // A small solid core so the shape has a centre of gravity.
-    const coreGeometry = new THREE.IcosahedronGeometry(0.55, 1);
-    const coreMaterial = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.5 });
-    const core = new THREE.Mesh(coreGeometry, coreMaterial);
-    group.add(core);
-
-    // A thin orbit ring around the network with one small body travelling along it.
-    const ringCurve = new THREE.EllipseCurve(0, 0, 3.7, 1.5, 0, Math.PI * 2);
-    const ringGeometry = new THREE.BufferGeometry().setFromPoints(ringCurve.getPoints(160));
-    const ringMaterial = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.55 });
-    const ring = new THREE.LineLoop(ringGeometry, ringMaterial);
-    ring.rotation.set(1.15, 0.2, 0.45);
-    scene.add(ring);
-    const moonGeometry = new THREE.SphereGeometry(0.1, 16, 16);
-    const moonMaterial = new THREE.MeshBasicMaterial({ color: accent });
-    const moon = new THREE.Mesh(moonGeometry, moonMaterial);
-    ring.add(moon);
-    const placeMoon = (angle) => moon.position.set(Math.cos(angle) * 3.7, Math.sin(angle) * 1.5, 0);
-    placeMoon(0.8);
-
-    window.addEventListener('themechange', () => {
-        syncColor();
-        [lineMaterial, dotMaterial, coreMaterial, ringMaterial, moonMaterial].forEach((m) => m.color.copy(accent));
-        if (reduceMotion) renderer.render(scene, camera);
+    canvas.addEventListener('pointermove', aim);
+    canvas.addEventListener('pointerleave', () => { pointer.set(9, 9); wake(); });
+    canvas.addEventListener('click', (event) => {
+        aim(event);
+        ray.setFromCamera(pointer, camera);
+        const hit = ray.intersectObjects(screens)[0]?.object;
+        if (hit) document.getElementById(`work-${hit.userData.slug}`)?.scrollIntoView({ block: 'start' });
     });
 
-    let targetX = 0;
-    let targetY = 0;
-    if (window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('pointermove', (event) => {
-            targetX = (event.clientX / window.innerWidth - 0.5) * 2;
-            targetY = (event.clientY / window.innerHeight - 0.5) * 2;
-        }, { passive: true });
-    }
+    window.addEventListener('scroll', wake, { passive: true });
 
-    function resize() {
+    new ResizeObserver(() => {
         const { clientWidth, clientHeight } = canvas;
         if (!clientWidth || !clientHeight) return;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(clientWidth, clientHeight, false);
         camera.aspect = clientWidth / clientHeight;
-        // Keep the whole network in view on wide and tall frames.
-        camera.position.z = camera.aspect < 1 ? 8 / camera.aspect : 8;
+        // Far enough back for the whole fan, whatever shape the frame is.
+        camera.position.z = Math.max(9.2, 11 / camera.aspect);
         camera.updateProjectionMatrix();
-        if (reduceMotion) renderer.render(scene, camera);
-    }
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
-    resize();
-
-    if (reduceMotion) {
-        group.rotation.set(0.35, 0.6, 0);
-        renderer.render(scene, camera);
-        return;
-    }
-
-    let running = true;
-    document.addEventListener('visibilitychange', () => {
-        running = document.visibilityState === 'visible';
-        if (running) animate();
-    });
-
-    let spin = 0;
-    let moonAngle = 0.8;
-    let tiltX = 0;
-    let tiltY = 0;
-    let frameId = null;
-    function animate() {
-        if (!running) return;
-        frameId = requestAnimationFrame(animate);
-        spin += 0.0025;
-        core.rotation.y -= 0.006;
-        moonAngle += 0.012;
-        placeMoon(moonAngle);
-        tiltY += (targetX * 0.4 - tiltY) * 0.04;
-        tiltX += (targetY * 0.3 - tiltX) * 0.04;
-        group.rotation.y = spin + tiltY;
-        group.rotation.x = 0.3 + tiltX;
-        renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('beforeunload', () => {
-        if (frameId) cancelAnimationFrame(frameId);
-        resizeObserver.disconnect();
-        lineGeometry.dispose();
-        lineMaterial.dispose();
-        dotGeometry.dispose();
-        dotMaterial.dispose();
-        coreGeometry.dispose();
-        coreMaterial.dispose();
-        ringGeometry.dispose();
-        ringMaterial.dispose();
-        moonGeometry.dispose();
-        moonMaterial.dispose();
-        renderer.dispose();
-    });
+        wake();
+    }).observe(canvas);
 }

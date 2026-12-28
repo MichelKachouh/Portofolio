@@ -35,10 +35,9 @@
 
     <main id="top">
         <section class="hero" aria-labelledby="hero-title">
-            <canvas id="hero-scene" class="hero-scene" aria-hidden="true"></canvas>
+            <h1 id="hero-title" class="flex-type">Michel Kachouh</h1>
             <div class="hero-text">
-                <p class="eyebrow">QA &amp; software engineering intern · Baabda, Lebanon</p>
-                <h1 id="hero-title">Michel Kachouh</h1>
+                <p class="role">QA &amp; software engineering intern · Baabda, Lebanon</p>
                 <p class="tagline">I design software, build it fast <span>and test it properly.</span></p>
                 <p class="lede">I’m a Computer Science student. I design the whole system, build it with AI coding tools, and test it carefully. At HamsterPOS, a restaurant point-of-sale company, I support clients and test the platform, so I know how software fails in real use.</p>
                 <div class="hero-actions">
@@ -47,11 +46,9 @@
                 </div>
                 <p class="looking">Looking for a paid internship: remote or hybrid in Lebanon, or fully remote abroad.</p>
             </div>
-            <dl class="hero-card">
-                <div><dt>Role</dt><dd>Technical Support &amp; Account Manager</dd></div>
-                <div><dt>Company</dt><dd>HamsterPOS, Lebanon</dd></div>
-                <div><dt>Based in</dt><dd>Baabda, Lebanon</dd></div>
-            </dl>
+            <div class="hero-work">
+                <canvas id="hero-scene" aria-hidden="true"></canvas>
+            </div>
         </section>
 
         <section class="facts" aria-label="Highlights">
@@ -61,8 +58,7 @@
         </section>
 
         <section class="block" id="about" aria-labelledby="about-title">
-            <header class="block-head">
-                <span class="sec-no">01</span><h2 id="about-title">About</h2><i class="rule" aria-hidden="true"></i>
+            <header class="block-head"><h2 id="about-title">About</h2>
             </header>
             <div class="about">
                 <div class="about-text">
@@ -79,8 +75,7 @@
         </section>
 
         <section class="block" id="experience" aria-labelledby="exp-title">
-            <header class="block-head">
-                <span class="sec-no">02</span><h2 id="exp-title">Experience</h2><i class="rule" aria-hidden="true"></i>
+            <header class="block-head"><h2 id="exp-title">Experience</h2>
             </header>
 
             <article class="job">
@@ -133,69 +128,67 @@
         </section>
 
         <section class="block" id="projects" aria-labelledby="proj-title">
-            <header class="block-head">
-                <span class="sec-no">03</span><h2 id="proj-title">Projects</h2><i class="rule" aria-hidden="true"></i>
+            <header class="block-head"><h2 id="proj-title">Projects</h2>
                 <p>I design each project myself: what it does, how it is structured, how the data is stored. I can write the code, but AI coding tools like Claude Code get it built much faster.</p>
             </header>
 
             <ul class="cases">
-                <li class="case">
+                <li class="case" id="work-culina">
+                    <a class="shot" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/culina.webp" alt="Culina recipe collection with search, filters and recipe cards" width="1440" height="900" loading="lazy"></a>
                     <div class="case-head">
-                        <p class="case-no">01 / 05</p>
                         <h3>Culina</h3>
                         <p class="case-sum">An accessible recipe app that keeps working offline.</p>
-                        <ul class="chips"><li class="chip-tag">Live demo</li><li>React</li><li>TypeScript</li><li>Vite</li><li>PWA</li></ul>
+                        <p class="stack">React, TypeScript, Vite, PWA</p>
                         <div class="project-links"><a class="project-link" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer">Open the app <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="project-link" href="https://github.com/MichelKachouh/culina-recipes" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
                     </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Search and filters, favorites that work offline, and a step-by-step cooking mode.</dd></div><div><dt>My part</dt><dd>Designed what it does and how it is structured, and built it with AI coding tools.</dd></div><div><dt>How I checked it</dt><dd>17 unit tests (Vitest) and 32 browser tests (Playwright).</dd></div></dl>
+                    <dl class="case-rows"><div><dt>What it does</dt><dd>Search and filters, favorites that work offline, and a step-by-step cooking mode.</dd></div><div><dt>How I checked it</dt><dd>17 unit tests (Vitest) and 32 browser tests (Playwright).</dd></div></dl>
                 </li>
-                <li class="case">
+                <li class="case" id="work-clausewise">
+                    <a class="shot" href="https://github.com/MichelKachouh/clausewise" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/clausewise.webp" alt="Clausewise with a sample lease open and a question typed" width="1440" height="900" loading="lazy"></a>
                     <div class="case-head">
-                        <p class="case-no">02 / 05</p>
                         <h3>Clausewise</h3>
                         <p class="case-sum">Ask a contract questions and get answers from its text only.</p>
-                        <ul class="chips"><li class="chip-tag">Code on GitHub</li><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>Docker</li></ul>
+                        <p class="stack">Python, FastAPI, Gemini API, Docker</p>
                         <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/clausewise" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
                     </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Takes an Arabic or English contract as text or PDF and answers only from what the document says.</dd></div><div><dt>My part</dt><dd>Designed what it does and how it is structured, and built it with AI coding tools.</dd></div><div><dt>How I checked it</dt><dd>19 automated tests, plus a fictional sample contract for manual runs.</dd></div></dl>
+                    <dl class="case-rows"><div><dt>What it does</dt><dd>Takes an Arabic or English contract as text or PDF and answers only from what the document says.</dd></div><div><dt>How I checked it</dt><dd>19 automated tests, plus a fictional sample contract for manual runs.</dd></div></dl>
                 </li>
-                <li class="case">
+                <li class="case" id="work-open-pdf-studio">
+                    <a class="shot" href="https://github.com/MichelKachouh/open-pdf-studio" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/open-pdf-studio.webp" alt="Open PDF Studio with a highlighted and boxed sample document" width="1440" height="900" loading="lazy"></a>
                     <div class="case-head">
-                        <p class="case-no">03 / 05</p>
                         <h3>Open PDF Studio</h3>
                         <p class="case-sum">A free desktop PDF editor for Windows and macOS.</p>
-                        <ul class="chips"><li class="chip-tag">Code on GitHub</li><li>Electron</li><li>pdf.js</li><li>pdf-lib</li><li>MIT</li></ul>
+                        <p class="stack">Electron, pdf.js, pdf-lib, MIT</p>
                         <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/open-pdf-studio" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
                     </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>View, annotate, edit, sign, redact and reorganise PDFs.</dd></div><div><dt>My part</dt><dd>Designed what it does and how it is structured, and built it with AI coding tools.</dd></div><div><dt>How I checked it</dt><dd>An automated browser smoke test (Playwright) and manual runs on test PDFs.</dd></div></dl>
+                    <dl class="case-rows"><div><dt>What it does</dt><dd>View, annotate, edit, sign, redact and reorganise PDFs.</dd></div><div><dt>How I checked it</dt><dd>An automated browser smoke test (Playwright) and manual runs on test PDFs.</dd></div></dl>
                 </li>
-                <li class="case">
+                <li class="case" id="work-ultron">
+                    <a class="shot" href="https://github.com/MichelKachouh/Ultron" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/ultron.webp" alt="Ultron dashboard with system readings, the 3D core and a conversation panel" width="1440" height="900" loading="lazy"></a>
                     <div class="case-head">
-                        <p class="case-no">04 / 05</p>
                         <h3>Ultron</h3>
                         <p class="case-sum">A private voice-and-text AI assistant for the desktop.</p>
-                        <ul class="chips"><li class="chip-tag">Code on GitHub</li><li>Python</li><li>PySide6</li><li>Gemini</li></ul>
+                        <p class="stack">Python, PySide6, Gemini</p>
                         <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Ultron" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
                     </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Runs only allowlisted tools, asks for approval on each request, and writes every action to a privacy-safe audit log.</dd></div><div><dt>My part</dt><dd>Designed what it does and how it is structured, and built it with AI coding tools.</dd></div><div><dt>How I checked it</dt><dd>An automated test suite for the tools, approvals and voice pipeline.</dd></div></dl>
+                    <dl class="case-rows"><div><dt>What it does</dt><dd>Runs only allowlisted tools, asks for approval on each request, and writes every action to a privacy-safe audit log.</dd></div><div><dt>How I checked it</dt><dd>An automated test suite for the tools, approvals and voice pipeline.</dd></div></dl>
                 </li>
-                <li class="case">
+                <li class="case" id="work-urban-trail">
+                    <a class="shot" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/urban-trail.webp" alt="Urban Trail main menu over a night city skyline" width="1440" height="900" loading="lazy"></a>
                     <div class="case-head">
-                        <p class="case-no">05 / 05</p>
                         <h3>Urban Trail</h3>
                         <p class="case-sum">A third-person 3D platformer with three levels.</p>
-                        <ul class="chips"><li class="chip-tag">Code on GitHub</li><li>Godot 4</li><li>GDScript</li></ul>
+                        <p class="stack">Godot 4, GDScript</p>
                         <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
                     </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Jump across floating platforms, dodge an NPC, and clear three levels with a lives system and game-over flow.</dd></div><div><dt>My part</dt><dd>Designed what it does and how it is structured, and built it with AI coding tools.</dd></div><div><dt>How I checked it</dt><dd>Played through every level and fixed a level-progression bug that showed up in play.</dd></div></dl>
+                    <dl class="case-rows"><div><dt>What it does</dt><dd>Jump across floating platforms, dodge an NPC, and clear three levels with a lives system and game-over flow.</dd></div><div><dt>How I checked it</dt><dd>Played through every level and fixed a level-progression bug that showed up in play.</dd></div></dl>
                 </li>
             </ul>
             <a class="more" href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">All my work on GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
         </section>
 
         <section class="block" id="skills" aria-labelledby="skills-title">
-            <header class="block-head">
-                <span class="sec-no">04</span><h2 id="skills-title">Skills</h2><i class="rule" aria-hidden="true"></i>
+            <header class="block-head"><h2 id="skills-title">Skills</h2>
                 <p>Taken from my work and my projects. No ratings: ask me about any of it.</p>
             </header>
             <div class="skills">
@@ -220,7 +213,6 @@
 
         <section class="block contact" id="contact" aria-labelledby="contact-title">
             <div class="contact-intro">
-                <p class="sec-head"><span class="sec-no">05</span><span class="sec-title">Contact</span><i class="rule" aria-hidden="true"></i></p>
                 <h2 id="contact-title">Get in touch</h2>
                 <p>Hiring for a QA or software engineering internship, or want to talk about a project? Send me a message and I’ll reply by email.</p>
                 <p class="contact-links"><a href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a></p>
@@ -240,10 +232,15 @@
         </section>
     </main>
 
+    <p class="sign flex-type" aria-hidden="true">Michel Kachouh</p>
+
     <footer class="foot">
         <span>© 2026 Michel Kachouh</span>
         <span><a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#top">Back to top</a></span>
+        
     </footer>
+
+    <div class="badge" aria-hidden="true">Open</div>
 
     <script src="script.js"></script>
     <script type="module" src="three-hero.js"></script>

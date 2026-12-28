@@ -9,7 +9,7 @@ A responsive, accessible one-page portfolio for a QA and software engineering in
 ## Highlights
 
 - Experience, projects and skills on one page, with a downloadable PDF resume
-- Three.js 3D hero that follows the pointer and respects reduced-motion settings
+- A Three.js fan of project screenshots in the hero, still under reduced motion
 - Light and dark themes, following the system setting and remembering the choice
 - Contact form with inline validation, sent through Formspree
 - Plain HTML, CSS and JavaScript: no framework and no build step
@@ -38,7 +38,7 @@ Portofolio/
 ├── index.html             Page content and structure
 ├── styles.css             Layout, themes and responsive rules
 ├── script.js              Theme toggle and contact form
-├── three-hero.js          Three.js hero scene
+├── three-hero.js          The 3D screenshot fan
 ├── favicon.svg
 └── Michel-Kachouh-Resume.pdf
 ```
