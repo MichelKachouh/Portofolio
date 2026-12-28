@@ -39,12 +39,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .theme-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;border:1px solid var(--input-border);background:transparent;color:var(--ink);cursor:pointer}
 
 /* ===== Content: a plain page first. Phones and no-script visitors stop here. ===== */
-#wallpaper,.desk-icons,.taskbar,.clock,.finder,.app-only,.try{display:none}
+.desk-icons,.taskbar,.clock,.tiles,.app-only,.try{display:none}
+#wallpaper{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.35}
+.finder{margin-bottom:-40px}
 main{display:grid;gap:64px;max-width:880px;margin:0 auto;padding:48px 20px 80px}
 .win{min-width:0;scroll-margin-top:80px}
 h1{font-size:clamp(3rem,14vw,5rem);line-height:.95;letter-spacing:-.05em;font-weight:800}
-h2,.group-title{font-size:clamp(2rem,8vw,3rem);letter-spacing:-.04em;line-height:1.05;font-weight:800;margin:0 0 16px}
-.group-title{margin-bottom:-24px}
+h2{font-size:clamp(2rem,8vw,3rem);letter-spacing:-.04em;line-height:1.05;font-weight:800;margin:0 0 16px}
 h3{font-size:1.2rem;line-height:1.3;font-weight:700}
 .role{margin-top:16px;font-weight:600;color:var(--accent)}
 .tagline{margin-top:14px;font-size:1.4rem;line-height:1.25;font-weight:600;letter-spacing:-.02em}
@@ -97,7 +98,7 @@ h3{font-size:1.2rem;line-height:1.3;font-weight:700}
 
 /* ===== The desktop: the same content, run as windows. ===== */
 .os,.os body{height:100%;overflow:hidden}
-.os #wallpaper{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.os #wallpaper{opacity:1}
 .os .topbar{position:fixed;inset:0 0 auto}
 .os .desk-icons{display:grid;grid-template-rows:repeat(auto-fill,72px);grid-auto-flow:column;gap:4px;position:fixed;top:80px;bottom:64px;left:12px;z-index:1}
 .desk-icons a{display:grid;justify-items:center;align-content:center;gap:4px;width:92px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:600;text-align:center}
@@ -105,10 +106,12 @@ h3{font-size:1.2rem;line-height:1.3;font-weight:700}
 .desk-icons img{width:52px;height:36px;object-fit:cover;border-radius:4px;outline:1px solid var(--line)}
 .desk-icons b{width:40px;height:36px;background:var(--ink);-webkit-mask:var(--i) center/30px no-repeat;mask:var(--i) center/30px no-repeat}
 .os main{display:block;max-width:none;margin:0;padding:0}
-.os .group-title{display:none}
-.os .win{display:none;position:fixed;flex-direction:column;min-width:320px;min-height:220px;max-width:100vw;background:var(--surface);border:2px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 #0006;overflow:hidden;resize:both}
+.os .finder{margin:0}
+.os .topnav{display:none}
+.os .clock{margin-left:auto}
+.os .win{display:none;position:fixed;flex-direction:column;min-width:320px;min-height:220px;max-width:100vw;background:var(--surface);border:2px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 #0006;overflow:hidden;resize:both;container-type:inline-size}
 .os .win.open{display:flex}
-.os .win:focus{outline:none}
+.win:focus{outline:none}
 .os .win.active{border-color:var(--accent)}
 .os .win.max{resize:none;border-radius:0}
 .bar{display:none;align-items:center;gap:8px;flex:none;padding:6px 6px 6px 14px;border-bottom:2px solid var(--ink);font-weight:700;font-size:.9rem;cursor:grab;touch-action:none;user-select:none}
@@ -118,12 +121,28 @@ h3{font-size:1.2rem;line-height:1.3;font-weight:700}
 .bar span{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{width:30px;height:28px;border:0;border-radius:4px;background:transparent;color:inherit;font:700 1rem/1 system-ui;cursor:pointer}
 .bar button:hover{background:#0003}
-.os .win-body{flex:1;min-height:0;overflow:auto;padding:24px 28px;container-type:inline-size;overscroll-behavior:contain}
-.os h1{font-size:clamp(2.6rem,13cqi,4.5rem)}
+.os .win-body{flex:1;min-height:0;overflow:auto;padding:20px 24px;overscroll-behavior:contain}
+.os #projects h2,.os #about h2,.os #experience h2,.os #skills h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.os h1{font-size:clamp(2.4rem,11cqi,4.5rem)}
 .os h2{font-size:2.2rem}
-.os .case h3{font-size:2.2rem}
-.os .finder{min-width:0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.os .case h3{font-size:1.9rem}
+.os .case .case-sum{margin-top:6px;font-size:1.02rem;max-width:none}
+.os .case .project-links{margin-top:8px}
+.os .case .shot{margin:14px 0}
+.os .case-rows{grid-template-columns:1fr;gap:10px;font-size:.92rem;line-height:1.45}
+/* Wide windows: picture and notes side by side, so the notes are not below the fold. */
+@container (min-width:640px){
+    .os .case .win-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:22px;align-content:start}
+    .os .case .win-body>*{grid-column:1 / -1}
+    .os .case .shot{grid-column:1;align-self:start}
+    .os .case .case-rows{grid-column:2;margin-top:14px}
+}
+/* The live app takes the whole window, drawn a little smaller so its dialogs fit. */
+.os .case.live .win-body{display:flex;flex-direction:column}
+.os .case.live :is(.case-sum,.stack,.case-rows){display:none}
+.os .case.live .shot{align-self:stretch;position:relative;flex:1;min-height:0;margin:12px 0 0}
+.os .case.live .shot iframe{position:absolute;top:0;left:0;width:125%;height:125%;transform:scale(.8);transform-origin:0 0}
+.os .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
 .tiles a{color:var(--ink);text-decoration:none;font-weight:700}
 .tiles img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:6px;outline:1px solid var(--line)}
 .tiles a:hover img{outline:2px solid var(--accent)}
@@ -146,7 +165,6 @@ h3{font-size:1.2rem;line-height:1.3;font-weight:700}
     .comment-row{grid-template-columns:1fr}
     .hero-actions .btn{flex:1;padding:0 12px;white-space:nowrap}
 }
-@media(max-width:1099px){.os .topnav,.os .clock{display:none}.os .theme-toggle{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}

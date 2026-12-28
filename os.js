@@ -17,12 +17,14 @@
 
     function place(win) {
         const a = area();
+        const homeWidth = Math.min(420, a.w * 0.35);
         const spots = {
-            home: [a.x, a.y, Math.min(460, a.w * 0.4), a.h],
-            'work-clausewise': [a.x + Math.min(460, a.w * 0.4) + 12, a.y, a.w - Math.min(460, a.w * 0.4) - 12, a.h],
+            home: [a.x, a.y, homeWidth, a.h],
+            'work-clausewise': [a.x + homeWidth + 12, a.y, a.w - homeWidth - 12, a.h],
         };
         const step = (cascade++ % 6) * 28;
-        const [x, y, w, h] = spots[win.id] ?? [a.x + 80 + step, a.y + step, Math.min(820, a.w - 200), a.h - step];
+        const wide = win.classList.contains('case');
+        const [x, y, w, h] = spots[win.id] ?? [a.x + (wide ? 24 : 80) + step, a.y + step, wide ? Math.min(1080, a.w - 60 - step) : Math.min(820, a.w - 200), a.h - step];
         Object.assign(win.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
     }
 
@@ -141,8 +143,9 @@
         const win = button.closest('.win');
         win.querySelector('.shot').replaceChildren(frame);
         button.remove();
+        win.classList.add('live');
         if (!win.classList.contains('max')) maximize(win);
-        frame.scrollIntoView({ block: 'nearest' });
+        win.querySelector('.win-body').scrollTop = 0;
     }));
 
     const log = document.querySelector('.term-log');
