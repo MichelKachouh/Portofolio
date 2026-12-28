@@ -1,6 +1,6 @@
 # Michel Kachouh: Portfolio
 
-A responsive, accessible one-page portfolio for a QA and software engineering internship search, with a Three.js hero, light and dark themes, and a Formspree contact form.
+A responsive, accessible one-page portfolio for a QA and software engineering internship search, shown as a small desktop with a Three.js wallpaper, light and dark themes, and a Formspree contact form.
 
 **Live site: [my-101.netlify.app](https://my-101.netlify.app)**
 
@@ -9,7 +9,8 @@ A responsive, accessible one-page portfolio for a QA and software engineering in
 ## Highlights
 
 - Experience, projects and skills on one page, with a downloadable PDF resume
-- A Three.js fan of project screenshots in the hero, still under reduced motion
+- A desktop of draggable windows on large screens, and a plain page on phones
+- A Three.js network wallpaper, still under reduced motion
 - Light and dark themes, following the system setting and remembering the choice
 - Contact form with inline validation, sent through Formspree
 - Plain HTML, CSS and JavaScript: no framework and no build step
@@ -38,7 +39,7 @@ Portofolio/
 ├── index.html             Page content and structure
 ├── styles.css             Layout, themes and responsive rules
 ├── script.js              Theme toggle and contact form
-├── three-hero.js          The 3D screenshot fan
+├── wallpaper.js          The network wallpaper
 ├── favicon.svg
 └── Michel-Kachouh-Resume.pdf
 ```

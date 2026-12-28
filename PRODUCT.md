@@ -19,7 +19,7 @@ Michel sees software from both sides: he supports up to 20 POS clients a day at 
 Static site hosted on Netlify (plain HTML, CSS, JS; no build step). Contact form posts to Formspree (https://formspree.io/f/mdavkbej). Linked from the resume PDF, LinkedIn contact info and job applications.
 
 ## Capabilities and Constraints
-- Must keep a Three.js 3D hero (three-hero.js): a calm network of connected points. It also shows on phones, and renders one static frame under reduced motion.
+- Must keep a Three.js 3D background (wallpaper.js): a calm network of connected points. It also shows on phones, and renders one static frame under reduced motion.
 - Must keep a resume download (Michel-Kachouh-Resume.pdf, no phone number) and the contact form.
 - English only.
 - Projects marked AI-built are described honestly: Michel designs the system and builds with AI coding tools.
