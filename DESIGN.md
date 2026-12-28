@@ -1,21 +1,21 @@
 # Design
 
-World: the work is the decoration. Flat surfaces, large type, and real screenshots of the five projects.
+World: the portfolio is a small desktop operating system of its own. It does not copy macOS or Windows.
 
-## Color
-Flat fills only, no gradients, glows or blur. Off-black `#0e0c0d` or off-white `#f7f5f4`, one crimson accent used for links, buttons and the role line. Light and dark behind the toggle; the choice is saved.
+## Layout
+One HTML page. On screens at least 900×560 each section becomes a window: menu bar on top, icons on the left, taskbar at the bottom. Welcome and Clausewise are open on arrival. Smaller screens and visitors without JavaScript read the same content as a plain page.
 
-## Type
-Schibsted Grotesk (self-hosted). Weight 800 for headings, no monospace, no eyebrow labels, no section numbers.
+## Look
+Flat fills only, no gradients or blur. Off-black or off-white, one crimson accent. Windows have a 2px ink border, a hard offset shadow and a crimson title bar when active. Schibsted Grotesk; a system monospace only in the terminal.
 
-## Components
-- Hero: name, role, tagline, intro, buttons; a Three.js fan of the project screenshots beside it (below it on phones).
-- Facts: three numbers in one ruled band.
-- Projects: a full-width screenshot with the text in two columns under it.
-- Skills: four plain columns. Experience: date and list. Contact: form without a card.
+## Behaviour
+Drag by the title bar, resize from the corner, minimise, maximise, close, Esc to close. Hash links open the matching window. Culina can run live inside its window, loaded only on request. The terminal is an extra, never the only way to anything.
 
 ## Motion
-The name arrives letter by letter and its letters swell near the pointer. The hero screens spread as you scroll. Screenshots wipe open, numbers count up, an "Open" badge follows the pointer over them, buttons lean towards it and the theme opens out from its button. Nothing loops. Reduced motion shows everything still.
+Windows grow out of the icon that opened them. A calm Three.js network of points sits behind and leans towards the pointer. Reduced motion shows one still frame and no window animation.
+
+## Writing
+Each fact appears once. Project notes are specific to that project, with no sentence shared between projects.
 
 ## Images
 `assets/work/*.webp`, 1440×900, real screenshots of each app (the game shows its main menu). PDF Studio and Clausewise show fictional sample documents.
