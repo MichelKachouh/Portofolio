@@ -15,7 +15,7 @@ Schibsted Grotesk (self-hosted). Weight 800 for headings, no monospace, no eyebr
 - Skills: four plain columns. Experience: date and list. Contact: form without a card.
 
 ## Motion
-The name rises once, screenshots wipe open as they are reached, the hero screens fly in and lean towards the pointer. Nothing loops. Reduced motion shows everything still.
+The name arrives letter by letter and its letters swell near the pointer. The hero screens spread as you scroll. On large windows the projects stack like a deck. Screenshots wipe open, numbers count up, an "Open" badge follows the pointer over them, buttons lean towards it and the theme opens out from its button. Nothing loops. Reduced motion shows everything still.
 
 ## Images
 `assets/work/*.webp`, 1440×900, from each project's repository. Ultron and Urban Trail show interface art, not a screen capture.
