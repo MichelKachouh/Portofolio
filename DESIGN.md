@@ -23,7 +23,7 @@ Schibsted Grotesk (self-hosted, `assets/fonts`) for text, weight 800 for heading
 - Form: dark card, errors shown under each empty field.
 
 ## Motion
-The 3D hero is the only motion: a slow-turning network of points that follows the pointer, plus a thin orbit ring with one small body travelling on it. Static under reduced motion. The top bar underlines the section in view.
+A Three.js network fills the background of the whole page. Scrolling flies the camera through it, and each project lights up its own cluster. Small amber "bugs" crawl about and turn green when caught, by the visitor or on their own. On the page: headings decode, numbers count up, cards tilt under the pointer, the job timeline draws and each "How I checked it" gets a tick. Scrolling is never hijacked and nothing blocks the first screen. A button pauses the movement; reduced motion shows a still network and no bugs.
 
 ## Layout
 Sticky top bar with Resume button. Hero: eyebrow, huge name, one-line tagline, intro, buttons, with the 3D scene behind the right side and the hero card at its lower right (stacked under the text on phones). Then three stats, 01 About, 02 Experience, 03 Projects, 04 Skills, 05 Contact. Case studies go to one column under 900px.
