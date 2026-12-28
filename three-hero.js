@@ -83,18 +83,9 @@ function init(canvas) {
         aim(event);
         ray.setFromCamera(pointer, camera);
         const hit = ray.intersectObjects(screens)[0]?.object;
-        if (hit) show(document.getElementById(`work-${hit.userData.slug}`));
+        if (hit) document.getElementById(`work-${hit.userData.slug}`)?.scrollIntoView({ block: 'start' });
     });
 
-    // Stacked cards move while stuck, so add up the ones above to find where one starts.
-    function show(card) {
-        const list = card.parentElement;
-        let top = list.getBoundingClientRect().top + window.scrollY;
-        for (let other = list.firstElementChild; other !== card; other = other.nextElementSibling) {
-            top += other.offsetHeight + parseFloat(getComputedStyle(list).rowGap);
-        }
-        window.scrollTo({ top: top - 90, behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
     window.addEventListener('scroll', wake, { passive: true });
 
     new ResizeObserver(() => {

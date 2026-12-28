@@ -172,7 +172,6 @@ if (motionOk) {
     let x = -999;
     let y = -999;
     let queued = false;
-    const cards = [...document.querySelectorAll('.case')];
     const badge = document.querySelector('.badge');
     const update = () => {
         queued = false;
@@ -184,15 +183,6 @@ if (motionOk) {
                 letter.style.translate = `0 ${-near * 0.07}em`;
             });
         }
-        // A card steps back as the next one slides over it.
-        cards.forEach((card, i) => {
-            const next = cards[i + 1];
-            const covered = next && getComputedStyle(card).position === 'sticky'
-                ? Math.min(Math.max(1 - (next.getBoundingClientRect().top - card.getBoundingClientRect().top) / card.offsetHeight, 0), 1)
-                : 0;
-            card.style.scale = 1 - covered * 0.06;
-            card.style.setProperty('--covered', covered);
-        });
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', queue, { passive: true });
