@@ -19,65 +19,86 @@
     </svg>
 
     <header class="topbar">
-        <a class="mark" href="#top" aria-label="Michel Kachouh, back to top">MK<span>.</span></a>
-        <nav class="topnav" aria-label="Sections">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </nav>
+        <a class="mark" href="#home">Michel Kachouh</a>
+        <nav class="topnav" aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+        <time class="clock" aria-hidden="true"></time>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="icon"><use href="#i-theme"/></svg></button>
-        <a class="btn btn-primary btn-small" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">
-            <svg class="icon"><use href="#i-down"/></svg> Resume
-        </a>
+        <a class="btn btn-primary btn-small" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-down"/></svg> Resume</a>
     </header>
 
-    <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title" class="flex-type">Michel Kachouh</h1>
-            <div class="hero-text">
+    <canvas id="wallpaper" aria-hidden="true"></canvas>
+    <nav class="desk-icons" aria-label="Desktop"><a href="#work-clausewise"><b style="--i:url(assets/icons/doc.svg)" aria-hidden="true"></b><span>Clausewise</span></a><a href="#projects"><b style="--i:url(assets/icons/folder.svg)" aria-hidden="true"></b><span>Projects</span></a><a href="#about"><b style="--i:url(assets/icons/check.svg)" aria-hidden="true"></b><span>About me</span></a><a href="#experience"><b style="--i:url(assets/icons/pos.svg)" aria-hidden="true"></b><span>Experience</span></a><a href="#skills"><b style="--i:url(assets/icons/wrench.svg)" aria-hidden="true"></b><span>Skills</span></a><a href="#contact"><b style="--i:url(assets/icons/mail.svg)" aria-hidden="true"></b><span>Contact</span></a><a href="#terminal"><b style="--i:url(assets/icons/code.svg)" aria-hidden="true"></b><span>Terminal</span></a></nav>
+
+    <main id="desktop">
+        <section class="win" id="home" data-title="Welcome">
+            <div class="win-body">
+                <h1>Michel Kachouh</h1>
                 <p class="role">QA &amp; software engineering intern · Baabda, Lebanon</p>
-                <p class="tagline">I design software, build it fast <span>and test it properly.</span></p>
-                <p class="lede">I’m a Computer Science student. I design the whole system, build it with AI coding tools, and test it carefully. At HamsterPOS, a restaurant point-of-sale company, I support clients and test the platform, so I know how software fails in real use.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-down"/></svg> Download resume</a>
-                    <a class="btn btn-ghost" href="#contact">Contact me</a>
-                </div>
+                <p class="tagline">I design software, build it fast and test it properly.</p>
+                <p class="lede">Computer Science student. At HamsterPOS I support restaurant clients and test their point-of-sale platform, so I know how software fails in real use.</p>
                 <p class="looking">Looking for a paid internship: remote or hybrid in Lebanon, or fully remote abroad.</p>
-            </div>
-            <div class="hero-work">
-                <canvas id="hero-scene" aria-hidden="true"></canvas>
+                <div class="hero-actions"><a class="btn btn-primary" href="#work-clausewise">See my best project</a><a class="btn btn-ghost" href="#contact">Contact me</a></div>
             </div>
         </section>
-
-        <section class="facts" aria-label="Highlights">
-            <div class="fact"><strong>About 50</strong><span>bugs found and reported while testing the new HamsterPOS platform</span></div>
-            <div class="fact"><strong>Up to 20</strong><span>clients supported a day, most issues solved in about 30 minutes</span></div>
-            <div class="fact"><strong>30</strong><span>clients onboarded in two months using SQL queries</span></div>
-        </section>
-
-        <section class="block" id="about" aria-labelledby="about-title">
-            <header class="block-head"><h2 id="about-title">About</h2>
-            </header>
-            <div class="about">
-                <div class="about-text">
-                    <p>I design software from the first idea to a tested app: what it does, how it is structured, how the data is stored. I can write the code myself. I use AI coding tools because they get it built much faster.</p>
-                    <p>At work I support restaurant clients and test new versions of the HamsterPOS platform. I report each problem clearly enough for the developers to fix it, and I check my own projects the same way.</p>
-                </div>
-                <dl class="about-list">
-                    <div><dt>Started</dt><dd>Programming at 12, with Scratch, making geometric shapes with code</dd></div>
-                    <div><dt>Studying</dt><dd>BS Computer Science, Arts, Sciences &amp; Technology University in Lebanon (AUL), 2024 – expected 2028</dd></div>
-                    <div><dt>Languages</dt><dd>English (fluent), Arabic, French (conversational)</dd></div>
-                    <div><dt>Looking for</dt><dd>A paid QA or software engineering internship</dd></div>
-                </dl>
+        <section class="win finder" id="projects" data-title="Projects">
+            <div class="win-body">
+                <div class="tiles"><a href="#work-clausewise"><img src="assets/work/clausewise.webp" alt="" width="1440" height="900" loading="lazy"><span>Clausewise</span></a><a href="#work-culina"><img src="assets/work/culina.webp" alt="" width="1440" height="900" loading="lazy"><span>Culina</span></a><a href="#work-open-pdf-studio"><img src="assets/work/open-pdf-studio.webp" alt="" width="1440" height="900" loading="lazy"><span>Open PDF Studio</span></a><a href="#work-ultron"><img src="assets/work/ultron.webp" alt="" width="1440" height="900" loading="lazy"><span>Ultron</span></a><a href="#work-urban-trail"><img src="assets/work/urban-trail.webp" alt="" width="1440" height="900" loading="lazy"><span>Urban Trail</span></a></div>
             </div>
         </section>
-
-        <section class="block" id="experience" aria-labelledby="exp-title">
-            <header class="block-head"><h2 id="exp-title">Experience</h2>
-            </header>
-
+        <h2 class="group-title">Projects</h2>
+        <article class="win case" id="work-clausewise" data-title="Clausewise">
+            <div class="win-body">
+                <h3>Clausewise</h3>
+                <p class="case-sum">Ask a contract a question and get an answer taken only from that contract, with the clause it came from.</p>
+                <p class="stack">Python · FastAPI · Gemini API · Docker</p>
+                <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/clausewise" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                <figure class="shot"><img src="assets/work/clausewise.webp" alt="Clausewise with a sample lease open and a question typed" width="1440" height="900" loading="lazy"></figure>
+                <dl class="case-rows"><div><dt>The problem</dt><dd>A legal team has to be able to check every answer, in Arabic or English.</dd></div><div><dt>The design</dt><dd>No clause, no answer: it cites the article or says “Not found in the document.”</dd></div><div><dt>The hard part</dt><dd>Arabic PDFs are read word by word by position, so right-to-left lines keep their order.</dd></div><div><dt>The research</dt><dd>I compared existing contract-review tools and aimed this at small in-house teams.</dd></div><div><dt>The proof</dt><dd>About 1,300 automated tests, run against a stand-in model with no internet.</dd></div></dl>
+            </div>
+        </article>
+        <article class="win case" id="work-culina" data-title="Culina">
+            <div class="win-body">
+                <h3>Culina</h3>
+                <p class="case-sum">A recipe app where your saved dishes survive a dropped connection.</p>
+                <p class="stack">React · TypeScript · Vite · installable web app</p>
+                <div class="project-links"><a class="project-link" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer">Open in a new tab <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="project-link" href="https://github.com/MichelKachouh/culina-recipes" target="_blank" rel="noopener noreferrer">Code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="btn btn-primary btn-small try" type="button" data-src="https://culina-recipes.netlify.app">Try it right here</button></div>
+                <figure class="shot"><img src="assets/work/culina.webp" alt="Culina recipe collection with search, filters and recipe cards" width="1440" height="900" loading="lazy"></figure>
+                <dl class="case-rows"><div><dt>Sharing</dt><dd>Search, filters and sorting live in the address, so any list of results can be sent as a link.</dd></div><div><dt>Speed</dt><dd>Requests are cached and cancellable, and a recipe starts loading when you point at its card.</dd></div><div><dt>Testing</dt><dd>17 unit tests and 32 browser tests, with automated accessibility checks.</dd></div></dl>
+            </div>
+        </article>
+        <article class="win case" id="work-open-pdf-studio" data-title="Open PDF Studio">
+            <div class="win-body">
+                <h3>Open PDF Studio</h3>
+                <p class="case-sum">Everyday PDF editing on Windows and macOS, with no subscription.</p>
+                <p class="stack">Electron · pdf.js · pdf-lib</p>
+                <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/open-pdf-studio" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                <figure class="shot"><img src="assets/work/open-pdf-studio.webp" alt="Open PDF Studio with a highlighted and boxed sample document" width="1440" height="900" loading="lazy"></figure>
+                <dl class="case-rows"><div><dt>Redaction that holds</dt><dd>A redacted page is saved as pixels, so the hidden text cannot be copied back out.</dd></div><div><dt>Locked down</dt><dd>The window is sandboxed and can only save to places you picked.</dd></div><div><dt>Shipping</dt><dd>One version tag builds the Windows and macOS installers.</dd></div><div><dt>Smoke test</dt><dd>Drives the real app: marks up a sample, saves it and checks the file.</dd></div></dl>
+            </div>
+        </article>
+        <article class="win case" id="work-ultron" data-title="Ultron">
+            <div class="win-body">
+                <h3>Ultron</h3>
+                <p class="case-sum">A desktop AI assistant that runs nothing until you approve it.</p>
+                <p class="stack">Python · PySide6 · Gemini</p>
+                <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Ultron" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                <figure class="shot"><img src="assets/work/ultron.webp" alt="Ultron dashboard with system readings, the 3D core and a conversation panel" width="1440" height="900" loading="lazy"></figure>
+                <dl class="case-rows"><div><dt>Permission</dt><dd>Each yes is tied to that exact request, works once and expires.</dd></div><div><dt>Privacy</dt><dd>The audit log records what ran, never your prompts or the answers.</dd></div><div><dt>Failure</dt><dd>Model calls have time limits and a capped number of retries.</dd></div><div><dt>Coverage</dt><dd>Tests for the tools, the approval steps and the voice pipeline.</dd></div></dl>
+            </div>
+        </article>
+        <article class="win case" id="work-urban-trail" data-title="Urban Trail">
+            <div class="win-body">
+                <h3>Urban Trail</h3>
+                <p class="case-sum">A 3D platformer: three levels, three lives.</p>
+                <p class="stack">Godot 4 · GDScript</p>
+                <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+                <figure class="shot"><img src="assets/work/urban-trail.webp" alt="Urban Trail main menu over a night city skyline" width="1440" height="900" loading="lazy"></figure>
+                <dl class="case-rows"><div><dt>Building blocks</dt><dd>Platforms, characters and level exits are reusable scenes.</dd></div><div><dt>Level flow</dt><dd>One central signal hub moves the player from level to level.</dd></div><div><dt>Play test</dt><dd>I played every level through and fixed a progression bug I found.</dd></div></dl>
+            </div>
+        </article>
+        <section class="win" id="experience" data-title="Experience">
+            <div class="win-body">
+                <h2>Experience</h2>
             <article class="job">
                 <p class="job-when">Feb 2026 – Present</p>
                 <div class="job-body">
@@ -92,7 +113,6 @@
                     </ul>
                 </div>
             </article>
-
             <article class="job">
                 <p class="job-when">Oct 2025 – Jul 2026</p>
                 <div class="job-body">
@@ -103,7 +123,6 @@
                     </ul>
                 </div>
             </article>
-
             <article class="job">
                 <p class="job-when">Aug 2025 – Feb 2026</p>
                 <div class="job-body">
@@ -114,7 +133,6 @@
                     </ul>
                 </div>
             </article>
-
             <article class="job">
                 <p class="job-when">Oct 2024 – Feb 2025</p>
                 <div class="job-body">
@@ -125,72 +143,23 @@
                     </ul>
                 </div>
             </article>
+            </div>
         </section>
-
-        <section class="block" id="projects" aria-labelledby="proj-title">
-            <header class="block-head"><h2 id="proj-title">Projects</h2>
-                <p>I design each project myself: what it does, how it is structured, how the data is stored. I can write the code, but AI coding tools like Claude Code get it built much faster.</p>
-            </header>
-
-            <ul class="cases">
-                <li class="case" id="work-culina">
-                    <a class="shot" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/culina.webp" alt="Culina recipe collection with search, filters and recipe cards" width="1440" height="900" loading="lazy"></a>
-                    <div class="case-head">
-                        <h3>Culina</h3>
-                        <p class="case-sum">An accessible recipe app that keeps working offline.</p>
-                        <p class="stack">React, TypeScript, Vite, PWA</p>
-                        <div class="project-links"><a class="project-link" href="https://culina-recipes.netlify.app" target="_blank" rel="noopener noreferrer">Open the app <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="project-link" href="https://github.com/MichelKachouh/culina-recipes" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-                    </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Search and filters, favorites that work offline, and a step-by-step cooking mode.</dd></div><div><dt>How I checked it</dt><dd>17 unit tests (Vitest) and 32 browser tests (Playwright).</dd></div></dl>
-                </li>
-                <li class="case" id="work-clausewise">
-                    <a class="shot" href="https://github.com/MichelKachouh/clausewise" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/clausewise.webp" alt="Clausewise with a sample lease open and a question typed" width="1440" height="900" loading="lazy"></a>
-                    <div class="case-head">
-                        <h3>Clausewise</h3>
-                        <p class="case-sum">Ask a contract questions and get answers from its text only.</p>
-                        <p class="stack">Python, FastAPI, Gemini API, Docker</p>
-                        <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/clausewise" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-                    </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Takes an Arabic or English contract as text or PDF and answers only from what the document says.</dd></div><div><dt>How I checked it</dt><dd>19 automated tests, plus a fictional sample contract for manual runs.</dd></div></dl>
-                </li>
-                <li class="case" id="work-open-pdf-studio">
-                    <a class="shot" href="https://github.com/MichelKachouh/open-pdf-studio" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/open-pdf-studio.webp" alt="Open PDF Studio with a highlighted and boxed sample document" width="1440" height="900" loading="lazy"></a>
-                    <div class="case-head">
-                        <h3>Open PDF Studio</h3>
-                        <p class="case-sum">A free desktop PDF editor for Windows and macOS.</p>
-                        <p class="stack">Electron, pdf.js, pdf-lib, MIT</p>
-                        <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/open-pdf-studio" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-                    </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>View, annotate, edit, sign, redact and reorganise PDFs.</dd></div><div><dt>How I checked it</dt><dd>An automated browser smoke test (Playwright) and manual runs on test PDFs.</dd></div></dl>
-                </li>
-                <li class="case" id="work-ultron">
-                    <a class="shot" href="https://github.com/MichelKachouh/Ultron" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/ultron.webp" alt="Ultron dashboard with system readings, the 3D core and a conversation panel" width="1440" height="900" loading="lazy"></a>
-                    <div class="case-head">
-                        <h3>Ultron</h3>
-                        <p class="case-sum">A private voice-and-text AI assistant for the desktop.</p>
-                        <p class="stack">Python, PySide6, Gemini</p>
-                        <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Ultron" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-                    </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Runs only allowlisted tools, asks for approval on each request, and writes every action to a privacy-safe audit log.</dd></div><div><dt>How I checked it</dt><dd>An automated test suite for the tools, approvals and voice pipeline.</dd></div></dl>
-                </li>
-                <li class="case" id="work-urban-trail">
-                    <a class="shot" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/work/urban-trail.webp" alt="Urban Trail main menu over a night city skyline" width="1440" height="900" loading="lazy"></a>
-                    <div class="case-head">
-                        <h3>Urban Trail</h3>
-                        <p class="case-sum">A third-person 3D platformer with three levels.</p>
-                        <p class="stack">Godot 4, GDScript</p>
-                        <div class="project-links"><a class="project-link" href="https://github.com/MichelKachouh/Urban-Trail" target="_blank" rel="noopener noreferrer">View code <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-                    </div>
-                    <dl class="case-rows"><div><dt>What it does</dt><dd>Jump across floating platforms, dodge an NPC, and clear three levels with a lives system and game-over flow.</dd></div><div><dt>How I checked it</dt><dd>Played through every level and fixed a level-progression bug that showed up in play.</dd></div></dl>
-                </li>
-            </ul>
-            <a class="more" href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">All my work on GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <section class="win" id="about" data-title="About me">
+            <div class="win-body">
+                <h2>About me</h2>
+                <p class="big">For each project I pick the problem, research it, design the system and choose the stack. I can write the code myself; I use AI coding tools like Claude Code because they get it built much faster.</p>
+                <dl class="about-list">
+                    <div><dt>Started</dt><dd>Programming at 12, with Scratch, making geometric shapes with code</dd></div>
+                    <div><dt>Studying</dt><dd>BS Computer Science, Arts, Sciences &amp; Technology University in Lebanon (AUL), 2024 – expected 2028</dd></div>
+                    <div><dt>Languages</dt><dd>English (fluent), Arabic, French (conversational)</dd></div>
+                </dl>
+            </div>
         </section>
-
-        <section class="block" id="skills" aria-labelledby="skills-title">
-            <header class="block-head"><h2 id="skills-title">Skills</h2>
-                <p>Taken from my work and my projects. No ratings: ask me about any of it.</p>
-            </header>
+        <section class="win" id="skills" data-title="Skills">
+            <div class="win-body">
+                <h2>Skills</h2>
+                <p class="muted">No ratings: ask me about any of it.</p>
             <div class="skills">
                 <div class="skill-card">
                     <h3>Testing</h3>
@@ -209,15 +178,13 @@
                     <ul class="chips"><li><span class="ic" style="--i:url(assets/icons/directory.svg)" aria-hidden="true"></span>Active Directory</li><li><span class="ic" style="--i:url(assets/icons/microsoft.svg)" aria-hidden="true"></span>Microsoft 365</li><li><span class="ic" style="--i:url(assets/icons/shield.svg)" aria-hidden="true"></span>Entra ID</li><li><span class="ic" style="--i:url(assets/icons/microsoftexchange.svg)" aria-hidden="true"></span>Exchange</li><li><span class="ic" style="--i:url(assets/icons/pos.svg)" aria-hidden="true"></span>POS setup</li><li><span class="ic" style="--i:url(assets/icons/wrench.svg)" aria-hidden="true"></span>Hardware and software troubleshooting</li></ul>
                 </div>
             </div>
-        </section>
-
-        <section class="block contact" id="contact" aria-labelledby="contact-title">
-            <div class="contact-intro">
-                <h2 id="contact-title">Get in touch</h2>
-                <p>Hiring for a QA or software engineering internship, or want to talk about a project? Send me a message and I’ll reply by email.</p>
-                <p class="contact-links"><a href="Michel-Kachouh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a></p>
             </div>
-
+        </section>
+        <section class="win" id="contact" data-title="Contact">
+            <div class="win-body">
+                <h2>Get in touch</h2>
+                <p class="muted">Want to talk about a role or a project? Send a message and I’ll reply by email.</p>
+                <p class="contact-links"><a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a></p>
             <form id="contact-form" class="comment" action="https://formspree.io/f/mdavkbej" method="POST" novalidate>
                 <div class="comment-row">
                     <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
@@ -229,20 +196,20 @@
                     <p class="form-status" role="status" aria-live="polite"></p>
                 </div>
             </form>
+            </div>
+        </section>
+        <section class="win app-only" id="terminal" data-title="Terminal">
+            <div class="win-body">
+                <div class="term-log" role="log" aria-live="polite">Type help and press Enter.</div>
+                <form class="term-line"><label for="term-in">&gt;</label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+            </div>
         </section>
     </main>
 
-    <p class="sign flex-type" aria-hidden="true">Michel Kachouh</p>
-
-    <footer class="foot">
-        <span>© 2026 Michel Kachouh</span>
-        <span><a href="https://www.linkedin.com/in/michel-kachouh/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/MichelKachouh" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#top">Back to top</a></span>
-        
-    </footer>
-
-    <div class="badge" aria-hidden="true">Open</div>
+    <nav class="taskbar" aria-label="Open windows"></nav>
 
     <script src="script.js"></script>
-    <script type="module" src="three-hero.js"></script>
+    <script src="os.js"></script>
+    <script type="module" src="wallpaper.js"></script>
 </body>
 </html>
