@@ -18,4 +18,4 @@ Schibsted Grotesk (self-hosted). Weight 800 for headings, no monospace, no eyebr
 The name arrives letter by letter and its letters swell near the pointer. The hero screens spread as you scroll. Screenshots wipe open, numbers count up, an "Open" badge follows the pointer over them, buttons lean towards it and the theme opens out from its button. Nothing loops. Reduced motion shows everything still.
 
 ## Images
-`assets/work/*.webp`, 1440×900, real screenshots of each app in use. PDF Studio and Clausewise show fictional sample documents.
+`assets/work/*.webp`, 1440×900, real screenshots of each app (the game shows its main menu). PDF Studio and Clausewise show fictional sample documents.
