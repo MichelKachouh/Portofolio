@@ -145,3 +145,60 @@ if ('IntersectionObserver' in window && motionOk) {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     targets.forEach((el) => reveal.observe(el));
 }
+
+// ===== Living page: decoding text, counting numbers, tilting cards =====
+const scramble = (element) => {
+    const text = element.textContent;
+    const glyphs = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/{}=';
+    element.setAttribute('aria-label', text);
+    const start = performance.now();
+    (function step(now) {
+        const done = Math.floor(((now - start) / 900) * text.length);
+        element.textContent = [...text].map((c, i) => (i < done || c === ' ' ? c : glyphs[Math.floor(Math.random() * glyphs.length)])).join('');
+        if (done < text.length) requestAnimationFrame(step);
+        else element.textContent = text;
+    })(start);
+};
+
+const countUp = (element) => {
+    const [, before, number, after] = element.textContent.match(/^(\D*)(\d+)(.*)$/) || [];
+    if (!number) return;
+    const start = performance.now();
+    (function step(now) {
+        const t = Math.min((now - start) / 1400, 1);
+        element.textContent = before + Math.round(number * (1 - (1 - t) ** 3)) + after;
+        if (t < 1) requestAnimationFrame(step);
+    })(start);
+};
+
+if (motionOk && 'IntersectionObserver' in window) {
+    const once = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            once.unobserve(entry.target);
+            (entry.target.matches('.fact strong') ? countUp : scramble)(entry.target);
+        });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('h1, h2, .case h3, .fact strong').forEach((element) => once.observe(element));
+
+    if (matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.case, .fact, .skill-card, .hero-card').forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const box = card.getBoundingClientRect();
+                const x = (event.clientX - box.left) / box.width;
+                const y = (event.clientY - box.top) / box.height;
+                const tilt = Math.min(7, 2400 / box.width);
+                card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * tilt}deg) rotateY(${(x - 0.5) * tilt}deg) translateY(-4px)`;
+                card.style.setProperty('--mx', `${x * 100}%`);
+                card.style.setProperty('--my', `${y * 100}%`);
+            });
+            card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+    }
+}
+
+const pauseButton = document.querySelector('.pause-motion');
+pauseButton?.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('paused');
+    pauseButton.textContent = paused ? 'Play motion' : 'Pause motion';
+});
