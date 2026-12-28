@@ -73,7 +73,7 @@ h3{font-size:1.2rem;line-height:1.3;font-weight:700}
 .stack{margin-top:10px;color:var(--muted);font-size:.95rem}
 .project-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
 .project-link,.more{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.case-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.case-rows{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .case-rows div{padding-top:14px;border-top:1px solid var(--line)}
 .case-rows dt{font-weight:700;font-size:.92rem}
 .case-rows dd{color:var(--body)}
